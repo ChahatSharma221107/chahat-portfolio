@@ -1,0 +1,260 @@
+import React, { useState } from 'react';
+import {
+  ExternalLink,
+  Github,
+  Cpu,
+  Sparkles,
+  ArrowRight,
+} from 'lucide-react';
+import { Project, ProjectCategory } from '../types';
+import { projects } from '../data/projects';
+import { InteractiveGridWorld } from './InteractiveGridWorld';
+import { InteractiveRoverView } from './InteractiveRoverView';
+import { InteractiveMandiView } from './InteractiveMandiView';
+import { sound } from '../utils/sound';
+
+interface ProjectsProps {
+  onOpenCaseStudy: (project: Project) => void;
+}
+
+export const Projects: React.FC<ProjectsProps> = ({ onOpenCaseStudy }) => {
+  const [selectedFilter, setSelectedFilter] = useState<ProjectCategory>('ALL');
+
+  const filters: ProjectCategory[] = [
+    'ALL',
+    'AI / ML',
+    'COMPUTER VISION',
+    'REINFORCEMENT LEARNING',
+    'WEB DEVELOPMENT',
+    'IOT / ROBOTICS',
+  ];
+
+  const filteredProjects = projects.filter((p) => {
+    if (selectedFilter === 'ALL') return true;
+    if (selectedFilter === 'IOT / ROBOTICS') {
+      return (
+        p.category === 'COMPUTER VISION' &&
+        p.technologies.some((t) => t.includes('Raspberry') || t.includes('ROS'))
+      );
+    }
+    return p.category === selectedFilter;
+  });
+
+  return (
+    <section id="projects" className="py-20 relative bg-dark-950/70 border-t border-slate-900 overflow-hidden">
+      {/* Background accents */}
+      <div className="absolute inset-0 tech-grid-bg opacity-20 pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <div className="font-mono text-xs font-semibold tracking-widest text-cyan-400 uppercase mb-2 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-cyan-400" />
+              03 // LABORATORY & ARTIFACTS
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-heading font-bold text-white tracking-tight">
+              PROJECTS LABORATORY
+            </h2>
+          </div>
+
+          <p className="text-xs font-mono text-slate-400 max-w-md">
+            Interactive prototypes, algorithmic simulations, and software systems built through experimentation.
+          </p>
+        </div>
+
+        {/* Filter Pills */}
+        <div className="flex flex-wrap items-center gap-2 mb-10 pb-2 overflow-x-auto">
+          {filters.map((filter) => {
+            const isSelected = selectedFilter === filter;
+            return (
+              <button
+                key={filter}
+                onClick={() => {
+                  sound.playClick();
+                  setSelectedFilter(filter);
+                }}
+                className={`px-3.5 py-1.5 rounded-lg font-mono text-xs tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+                  isSelected
+                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-glow-cyan font-bold'
+                    : 'bg-dark-900/60 text-slate-400 border border-slate-800 hover:text-white hover:border-slate-700'
+                }`}
+              >
+                {filter}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Projects Grid */}
+        <div className="space-y-12">
+          {filteredProjects.map((project, index) => {
+            return (
+              <div
+                key={project.id}
+                className="bg-dark-900/90 border border-slate-800/90 hover:border-cyan-500/30 rounded-2xl p-6 sm:p-8 transition-all duration-300 shadow-xl hover:shadow-2xl relative overflow-hidden group"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  {/* Left Column: Project Overview & Specs */}
+                  <div className="lg:col-span-6 space-y-4">
+                    {/* Category & Status Bar */}
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                      <span className="px-2.5 py-1 rounded text-[11px] font-mono font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+                        {project.category}
+                      </span>
+                      <span
+                        className={`px-2.5 py-1 rounded text-[11px] font-mono font-medium ${
+                          project.status === 'Completed'
+                            ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30'
+                            : 'bg-amber-500/10 text-amber-300 border border-amber-500/30'
+                        }`}
+                      >
+                        {project.status}
+                      </span>
+                      <span className="text-[11px] font-mono text-slate-400">
+                        PROJECT #{String(index + 1).padStart(2, '0')}
+                      </span>
+                    </div>
+
+                    {/* Title & Tagline */}
+                    <div>
+                      <h3 className="text-2xl sm:text-3xl font-heading font-bold text-white group-hover:text-cyan-300 transition-colors">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-cyan-400/90 font-mono mt-1">
+                        {project.tagline}
+                      </p>
+                    </div>
+
+                    {/* Description */}
+                    <p className="text-sm text-slate-300 font-sans leading-relaxed">
+                      {project.description}
+                    </p>
+
+                    {/* Problem Statement snippet */}
+                    <div className="p-3 rounded-xl bg-dark-950/60 border border-slate-800/80 text-xs text-slate-300 font-sans">
+                      <span className="font-mono text-amber-400 font-bold mr-1.5 uppercase">
+                        Problem:
+                      </span>
+                      {project.problem}
+                    </div>
+
+                    {/* Technologies list */}
+                    <div>
+                      <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider mb-2">
+                        Stack & Tooling
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.technologies.map((tech, idx) => (
+                          <span
+                            key={idx}
+                            className="px-2 py-0.5 rounded text-[11px] font-mono bg-dark-950 border border-slate-800 text-slate-300"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Action buttons */}
+                    <div className="flex flex-wrap items-center gap-3 pt-3">
+                      <button
+                        onClick={() => {
+                          sound.playClick();
+                          onOpenCaseStudy(project);
+                        }}
+                        className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cyan-500 text-dark-950 hover:bg-cyan-400 transition-all shadow-glow-cyan cursor-pointer"
+                      >
+                        <span>INSPECT CASE STUDY</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-dark-950 border border-slate-800 text-slate-300 hover:text-white hover:border-cyan-400 transition-all"
+                      >
+                        <Github className="w-4 h-4" />
+                        <span>Source</span>
+                      </a>
+
+                      {project.liveDemoUrl && (
+                        <a
+                          href={project.liveDemoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono text-cyan-300 hover:underline"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>Demo</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Right Column: Visual Preview or Interactive Sandbox */}
+                  <div className="lg:col-span-6 w-full">
+                    {project.id === 'agri-rover-yolo' ? (
+                      <InteractiveRoverView />
+                    ) : project.id === 'reinforcement-learning-gridworld' ? (
+                      <InteractiveGridWorld />
+                    ) : project.id === 'mandimitra-price-advisor' ? (
+                      <InteractiveMandiView />
+                    ) : (
+                      /* Schematic Technical Card for other projects */
+                      <div className="bg-dark-950 rounded-xl border border-slate-800 p-5 flex flex-col justify-between aspect-[16/10] relative overflow-hidden">
+                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                          <div className="flex items-center gap-2">
+                            <Cpu className="w-4 h-4 text-cyan-400" />
+                            <span className="font-mono text-xs text-slate-300">
+                              SYSTEM SCHEMATIC // {project.id.toUpperCase()}
+                            </span>
+                          </div>
+                          <span className="font-mono text-[10px] text-slate-500">
+                            ARCH_V1
+                          </span>
+                        </div>
+
+                        {/* Schematic Architecture Details */}
+                        <div className="my-auto py-3 space-y-2">
+                          <div className="text-xs font-mono text-cyan-300 font-semibold flex items-center gap-1.5">
+                            <Sparkles className="w-3.5 h-3.5 text-violet-400" />
+                            CORE ATTRIBUTES & HIGHLIGHTS
+                          </div>
+                          <ul className="space-y-1.5">
+                            {project.highlights.slice(0, 3).map((h, i) => (
+                              <li
+                                key={i}
+                                className="text-xs text-slate-300 flex items-start gap-2 font-sans"
+                              >
+                                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-1.5 shrink-0" />
+                                <span>{h}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        {/* Bottom Metric Strip */}
+                        {project.metrics && project.metrics.length > 0 && (
+                          <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-800/80 font-mono text-[11px]">
+                            {project.metrics.slice(0, 2).map((m, idx) => (
+                              <div key={idx} className="bg-dark-900/80 p-2 rounded border border-slate-800">
+                                <span className="text-slate-400 block text-[9px]">{m.label}</span>
+                                <span className="text-white font-bold">{m.value}</span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};

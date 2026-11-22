@@ -1,0 +1,62 @@
+export const profile = {
+  name: 'Chahat Sharma',
+  nickname: 'CHAHAT.SYS',
+  academicIdentity: 'B.Tech Computer Science and Engineering',
+  institution: 'IIIT Sri City, India',
+  cohort: 'UG2 (Class of 2027)',
+  location: 'Sri City, Andhra Pradesh, India',
+  email: 'chahat.s23@iiits.in',
+  github: 'https://github.com/chahatsharma',
+  linkedin: 'https://linkedin.com/in/chahatsharma',
+  tagline: 'AN INTERFACE TO MY WORLD.',
+  alternativeHeadline: 'BUILDING INTELLIGENCE. ENGINEERING POSSIBILITIES.',
+  heroLabel: 'COMPUTER SCIENCE UNDERGRADUATE | IIIT SRI CITY',
+  personalPositioning:
+    'I explore the intersection of intelligence and engineering — building systems, experimenting with ideas, and turning technical curiosity into real-world applications.',
+  heroDescription:
+    'An undergraduate developer exploring AI, intelligent systems and software engineering — driven by curiosity, experimentation and the excitement of building things that matter.',
+  animatedPhrases: [
+    'I BUILD INTELLIGENT SYSTEMS.',
+    'I EXPLORE MACHINE LEARNING.',
+    'I EXPERIMENT WITH COMPUTER VISION.',
+    'I LEARN BY BUILDING.',
+    'I TURN IDEAS INTO ENGINEERING.',
+  ],
+  aboutBio: [
+    "I'm Chahat Sharma, a Computer Science undergraduate at IIIT Sri City. I enjoy exploring how technology works beneath the surface, understanding problems from different perspectives and building solutions that bring ideas to life.",
+    'My interests span Artificial Intelligence, Machine Learning, Computer Vision, Reinforcement Learning, Robotics and Software Development.',
+    'I believe the most interesting engineering happens when different fields come together. Whether it is teaching an agent to navigate an environment, building a vision-based agricultural system or experimenting with connected hardware, I enjoy the process of learning, experimenting and improving.',
+    'Beyond technical work, I actively participate in student communities, collaborative projects, event organisation and leadership initiatives.',
+    "I'm still learning, still experimenting and always looking for the next interesting problem to solve.",
+  ],
+  fourPillars: [
+    {
+      keyword: 'LEARN',
+      title: 'Foundation & Research',
+      description: 'Understand concepts deeply, study algorithmic foundations, and explore cutting-edge research.',
+      icon: 'BookOpen',
+      accent: 'cyan',
+    },
+    {
+      keyword: 'BUILD',
+      title: 'Systems & Prototyping',
+      description: 'Turn ideas into working prototypes, robust codebases, and physical or software systems.',
+      icon: 'Cpu',
+      accent: 'blue',
+    },
+    {
+      keyword: 'EXPLORE',
+      title: 'Cross-Domain Innovation',
+      description: 'Collaborate across domains, join developer communities, and discover new computing paradigms.',
+      icon: 'Compass',
+      accent: 'violet',
+    },
+    {
+      keyword: 'EVOLVE',
+      title: 'Iterative Engineering',
+      description: 'Continuously benchmark, refactor, and improve through hands-on experimentation and reflection.',
+      icon: 'GitFork',
+      accent: 'amber',
+    },
+  ],
+};
