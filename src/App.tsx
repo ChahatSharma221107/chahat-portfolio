@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { Project } from './types';
 import { projects } from './data/projects';
+import { GameProvider } from './context/GameContext';
 import { Intro } from './components/Intro';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -14,14 +15,16 @@ import { Skills } from './components/Skills';
 import { BeyondCode } from './components/BeyondCode';
 import { Journey } from './components/Journey';
 import { CurrentlyExploring } from './components/CurrentlyExploring';
+import { ArcadeStation } from './components/ArcadeStation';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
 import { ResumeModal } from './components/ResumeModal';
 import { CustomCursor } from './components/CustomCursor';
 import { ScrollProgress } from './components/ScrollProgress';
+import { InsufficientCreditsModal } from './components/InsufficientCreditsModal';
 
-export const App: React.FC = () => {
+export const AppContent: React.FC = () => {
   const [showIntro, setShowIntro] = useState(true);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -34,19 +37,19 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-dark-950 text-slate-100 selection:bg-cyan-500/20 selection:text-cyan-300">
+    <div className="relative min-h-screen bg-dark-950 dark:bg-dark-950 light:bg-slate-50 text-slate-100 dark:text-slate-100 light:text-slate-900 selection:bg-cyan-500/20 selection:text-cyan-300 transition-colors">
       {/* Intro Experience */}
       <AnimatePresence>
         {showIntro && <Intro onComplete={() => setShowIntro(false)} />}
       </AnimatePresence>
 
-      {/* Custom Cursor & Ambient Glowing Track */}
+      {/* Dynamic Interactive Cursor Trail & Collectable Sparks */}
       <CustomCursor />
 
       {/* Top Scroll Progress Indicator */}
       <ScrollProgress />
 
-      {/* Top Sticky Navigation */}
+      {/* Top Sticky Navigation with Theme Toggle and Live Points */}
       <Navbar onOpenResume={() => setIsResumeOpen(true)} />
 
       {/* Main Single-Page Sections */}
@@ -81,7 +84,10 @@ export const App: React.FC = () => {
         {/* 10. Currently Exploring ("ON MY WORKBENCH") */}
         <CurrentlyExploring />
 
-        {/* 11. Contact Transmission */}
+        {/* 11. Arcade & Neural Points Hub */}
+        <ArcadeStation onOpenProject={handleOpenProjectById} />
+
+        {/* 12. Contact Transmission */}
         <Contact onOpenResume={() => setIsResumeOpen(true)} />
       </main>
 
@@ -99,7 +105,18 @@ export const App: React.FC = () => {
         isOpen={isResumeOpen}
         onClose={() => setIsResumeOpen(false)}
       />
+
+      {/* Gamification Clearance Alert */}
+      <InsufficientCreditsModal />
     </div>
+  );
+};
+
+export const App: React.FC = () => {
+  return (
+    <GameProvider>
+      <AppContent />
+    </GameProvider>
   );
 };
 

@@ -23,6 +23,7 @@ export interface Project {
   highlights: string[];
   metrics?: { label: string; value: string }[];
   featured?: boolean;
+  unlockCost: number; // Gamification unlock point threshold
 }
 
 export interface ResearchNode {
@@ -34,6 +35,7 @@ export interface ResearchNode {
   focusAreas: string[];
   relatedProjectIds: string[];
   iconName: string;
+  unlockCost?: number;
 }
 
 export interface ExperienceItem {
@@ -95,4 +97,14 @@ export interface WorkbenchItem {
   currentActivity: string;
   status: 'Prototyping' | 'Reading Papers' | 'Building' | 'Benchmarking';
   progress: number;
+}
+
+// Game / Arcade Types
+export interface GameQuest {
+  id: string;
+  title: string;
+  description: string;
+  rewardPoints: number;
+  completed: boolean;
+  icon: string;
 }

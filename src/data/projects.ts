@@ -31,6 +31,7 @@ export const projects: Project[] = [
       { label: 'Status', value: 'Active R&D' },
     ],
     featured: true,
+    unlockCost: 40,
   },
   {
     id: 'reinforcement-learning-gridworld',
@@ -62,6 +63,7 @@ export const projects: Project[] = [
       { label: 'Policy Trace', value: 'Real-time Canvas' },
     ],
     featured: true,
+    unlockCost: 0, // Unlocked by default as introductory lab
   },
   {
     id: 'mandimitra-price-advisor',
@@ -93,6 +95,7 @@ export const projects: Project[] = [
       { label: 'Stack', value: 'Python / ML Analytics' },
     ],
     featured: true,
+    unlockCost: 30,
   },
   {
     id: 'smart-health-travel-assistant',
@@ -124,6 +127,7 @@ export const projects: Project[] = [
       { label: 'Role', value: 'Frontend & UI Core' },
     ],
     featured: true,
+    unlockCost: 25,
   },
   {
     id: 'vendorpulse-procurement',
@@ -154,6 +158,7 @@ export const projects: Project[] = [
       { label: 'Processing', value: 'Automated Verification' },
       { label: 'Data', value: 'Structured PO & Invoices' },
     ],
+    unlockCost: 35,
   },
   {
     id: 'samrat-of-bharatvarsha',
@@ -184,6 +189,7 @@ export const projects: Project[] = [
       { label: 'Experience', value: 'Interactive Strategy' },
       { label: 'Audience', value: 'University Community' },
     ],
+    unlockCost: 20,
   },
   {
     id: 'cipherverse-cryptography',
@@ -214,6 +220,7 @@ export const projects: Project[] = [
       { label: 'Tech', value: 'Interactive Algorithms' },
       { label: 'Theme', value: 'Historical Intelligence' },
     ],
+    unlockCost: 30,
   },
   {
     id: 'pattern-magic-java',
@@ -243,6 +250,7 @@ export const projects: Project[] = [
       { label: 'Data Structures', value: '2D Arrays / Matrices' },
       { label: 'Focus', value: 'Algorithmic Rigor' },
     ],
+    unlockCost: 15,
   },
   {
     id: 'student-data-management-java',
@@ -272,5 +280,6 @@ export const projects: Project[] = [
       { label: 'Architecture', value: 'Object-Oriented Design' },
       { label: 'Robustness', value: 'Defensive Exception Handlers' },
     ],
+    unlockCost: 15,
   },
 ];

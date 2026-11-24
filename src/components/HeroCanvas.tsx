@@ -273,7 +273,7 @@ export const HeroCanvas: React.FC = () => {
         title="Interactive Neural Cluster — Drag to Rotate"
       />
       {/* Technical HUD Overlay Overlayed on the 3D canvas */}
-      <div className="absolute bottom-2 right-4 z-20 pointer-events-none hidden sm:flex items-center gap-2 font-mono text-[11px] text-cyan-400/70 bg-dark-900/80 px-2.5 py-1 rounded border border-cyan-500/20 backdrop-blur-sm">
+      <div className="absolute bottom-2 right-4 z-20 pointer-events-none hidden sm:flex items-center gap-2 font-mono text-[11px] text-cyan-500 dark:text-cyan-400 light:text-cyan-700 bg-dark-900/80 dark:bg-dark-900/80 light:bg-white/90 px-2.5 py-1 rounded border border-cyan-500/20 dark:border-cyan-500/20 light:border-slate-300 backdrop-blur-sm shadow-sm">
         <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
         <span>3D_CLUSTER // 120_NODES_ACTIVE</span>
       </div>

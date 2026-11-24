@@ -6,9 +6,9 @@ export const journeyMilestones: JourneyMilestone[] = [
     phase: 'GENESIS',
     title: 'Commencing B.Tech in CSE at IIIT Sri City',
     description:
-      'Stepped into IIIT Sri City, embarking on an intensive Computer Science journey. Immersed in foundational computational thinking, discrete mathematics, and algorithmic problem solving.',
-    period: 'Year 1 / Semester 1 [Editable]',
-    tags: ['Academic Foundation', 'IIIT Sri City', 'Discrete Math', 'C Programming'],
+      'Stepped into IIIT Sri City as part of the Class of 2029 (Roll No: S20250010044), embarking on an intensive Computer Science journey. Immersed in foundational computational thinking, discrete mathematics, and algorithmic problem solving.',
+    period: '2025 (Genesis)',
+    tags: ['Academic Foundation', 'IIIT Sri City', 'Class of 2029', 'C Programming'],
     icon: 'GraduationCap',
   },
   {
@@ -17,7 +17,7 @@ export const journeyMilestones: JourneyMilestone[] = [
     title: 'Deepening Core Programming & Systems Thinking',
     description:
       'Transitioned from basics to writing structured code in C, C++, and Java. Explored memory allocation, pointer arithmetic, object-oriented principles, and matrix computing puzzles (Pattern Magic).',
-    period: 'Year 1 / Semester 2 [Editable]',
+    period: 'Foundations',
     tags: ['C/C++', 'Java OOP', 'Memory Allocation', 'Data Structures'],
     icon: 'Code2',
   },
@@ -27,7 +27,7 @@ export const journeyMilestones: JourneyMilestone[] = [
     title: 'Engaging with Campus Technical & Cultural Ecosystems',
     description:
       'Stepped beyond solo coding to participate in student clubs. Discovered the synergy of peer learning, collaborative hacking, and campus community engagement.',
-    period: 'Year 1 - Year 2 Transition [Editable]',
+    period: 'Campus Induction',
     tags: ['Student Clubs', 'Peer Learning', 'Collaboration', 'Campus Life'],
     icon: 'Users',
   },
@@ -37,7 +37,7 @@ export const journeyMilestones: JourneyMilestone[] = [
     title: 'ConnexIon IoT Club — Executive Committee Induction',
     description:
       'Appointed to the Executive Committee leading the AI/ML & Web Development wing. Began guiding club activities, technical bootcamps, and bridging physical hardware with intelligent models.',
-    period: 'UG2 (Current)',
+    period: 'Present',
     tags: ['Executive Committee', 'IoT & Embedded', 'AI/ML Wing', 'Technical Mentorship'],
     icon: 'Cpu',
   },
@@ -47,7 +47,7 @@ export const journeyMilestones: JourneyMilestone[] = [
     title: 'GDG on Campus — AI/ML Domain Membership',
     description:
       'Joined the AI/ML domain in Google Developer Groups on Campus. Engaged in collaborative machine learning study tracks, developer hack nights, and applied AI initiatives.',
-    period: 'UG2 (Current)',
+    period: 'Present',
     tags: ['GDG on Campus', 'Machine Learning', 'Open Source', 'Dev Community'],
     icon: 'Globe',
   },
@@ -57,7 +57,7 @@ export const journeyMilestones: JourneyMilestone[] = [
     title: 'Agricultural Rover & Computer Vision Investigation',
     description:
       'Initiated hands-on computer vision R&D. Fine-tuned YOLOv8n models for foliar disease detection, curated specialized leaf datasets, and explored camera sensor integration with Raspberry Pi 5.',
-    period: 'UG2 (Current)',
+    period: 'Active R&D',
     tags: ['Computer Vision', 'YOLOv8', 'OpenCV', 'Raspberry Pi 5', 'AgriTech'],
     icon: 'Eye',
   },
@@ -67,7 +67,7 @@ export const journeyMilestones: JourneyMilestone[] = [
     title: 'Reinforcement Learning & Sequential Decision Dynamics',
     description:
       'Dived into tabular and deep reinforcement learning. Engineered custom 9x6 grid-world environments, simulated Q-learning policies, and investigated Double DQN and PPO exploration dynamics.',
-    period: 'UG2 (Current)',
+    period: 'Active Research',
     tags: ['Reinforcement Learning', 'Markov Decision Processes', 'Q-Learning', 'DQN'],
     icon: 'BrainCircuit',
   },
@@ -77,7 +77,7 @@ export const journeyMilestones: JourneyMilestone[] = [
     title: 'Hackathon Innovation: Smart Health Travel Companion',
     description:
       'Teamed up for high-intensity hackathon building. Architected a decentralized QR emergency medical card system with offline first-aid guides and hospital locator integrations under tight deadlines.',
-    period: 'Recent Sprint [Editable]',
+    period: 'Hackathon Sprint',
     tags: ['Hackathon', 'Rapid Prototyping', 'Healthcare Tech', 'Frontend Core'],
     icon: 'Rocket',
   },
@@ -87,7 +87,7 @@ export const journeyMilestones: JourneyMilestone[] = [
     title: 'Nirvana Fest: Samrat of Bharatvarsha & Event Leadership',
     description:
       'Combined creative storytelling with technical craftsmanship by designing the interactive strategy game "Samrat of Bharatvarsha" for Nirvana, while organizing campus cultural experiences.',
-    period: 'Campus Fest [Editable]',
+    period: 'Cultural Fest',
     tags: ['Creative Technology', 'Game Architecture', 'Cultural Leadership', 'Event Production'],
     icon: 'Sparkles',
   },

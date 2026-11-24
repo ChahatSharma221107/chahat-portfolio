@@ -58,7 +58,7 @@ export const achievements: AchievementItem[] = [
     title: 'Independent Engineering & Applied R&D',
     headline: 'CURIOSITY-DRIVEN TECHNICAL RIGOR',
     category: 'Research & Engineering',
-    date: 'Ongoing (UG2)',
+    date: 'Class of 2029 (Active)',
     competitionName: 'IIIT Sri City Undergraduate Lab Initiatives',
     certificateNote: 'Independent & Coursework Projects',
     description:

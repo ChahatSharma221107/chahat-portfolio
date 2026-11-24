@@ -10,6 +10,7 @@ import {
   MessageSquare,
   AlertCircle,
   ExternalLink,
+  Hash,
 } from 'lucide-react';
 import { profile } from '../data/profile';
 import { sound } from '../utils/sound';
@@ -49,7 +50,6 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
     sound.playClick();
     setFormStatus('preparing');
 
-    // Create safe URL encoded mailto fallback
     const subjectLine = encodeURIComponent(
       formData.subject.trim() ? `[CHAHAT.SYS] ${formData.subject}` : `[CHAHAT.SYS] Message from ${formData.name}`
     );
@@ -59,7 +59,6 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
 
     const mailtoUrl = `mailto:${profile.email}?subject=${subjectLine}&body=${bodyContent}`;
 
-    // Open user default mail client with prepopulated verified data
     window.location.href = mailtoUrl;
 
     sound.playSuccess();
@@ -67,21 +66,21 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
   };
 
   return (
-    <section id="contact" className="py-20 relative bg-dark-950 border-t border-slate-900 overflow-hidden">
+    <section id="contact" className="py-20 relative bg-dark-950 dark:bg-dark-950 light:bg-slate-50 border-t border-slate-900 dark:border-slate-900 light:border-slate-200 overflow-hidden transition-colors">
       <div className="absolute inset-0 tech-grid-bg opacity-20 pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-14">
-          <div className="font-mono text-xs font-semibold tracking-widest text-cyan-400 uppercase mb-2 flex items-center gap-2">
+          <div className="font-mono text-xs font-semibold tracking-widest text-cyan-400 dark:text-cyan-400 light:text-cyan-600 uppercase mb-2 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-cyan-400" />
             10 // TRANSMISSION & INQUIRY
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-white tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-white dark:text-white light:text-slate-900 tracking-tight leading-tight">
             HAVE AN INTERESTING PROBLEM IN MIND?
           </h2>
-          <p className="mt-3 text-lg sm:text-xl font-mono text-cyan-300">
+          <p className="mt-3 text-lg sm:text-xl font-mono text-cyan-400 dark:text-cyan-300 light:text-cyan-700">
             Let&apos;s build something meaningful.
           </p>
         </div>
@@ -89,29 +88,29 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Column: Direct Channels & Links */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-dark-900 border border-slate-800 rounded-2xl p-6 sm:p-7 space-y-6 shadow-xl">
+            <div className="bg-dark-900 dark:bg-dark-900 light:bg-white border border-slate-800 dark:border-slate-800 light:border-slate-200 rounded-2xl p-6 sm:p-7 space-y-6 shadow-xl">
               <div>
-                <h3 className="text-lg font-heading font-bold text-white mb-1">
+                <h3 className="text-lg font-heading font-bold text-white dark:text-white light:text-slate-900 mb-1">
                   DIRECT CONTACT CHANNELS
                 </h3>
-                <p className="text-xs text-slate-400 font-sans">
-                  Whether exploring an AI research collaboration, hardware prototype, open-source project, or community initiative.
+                <p className="text-xs text-slate-400 dark:text-slate-400 light:text-slate-600 font-sans">
+                  Whether exploring an AI research collaboration, hardware prototype, open-source project, or campus community initiative.
                 </p>
               </div>
 
               {/* Email Copier Card */}
-              <div className="p-4 rounded-xl bg-dark-950/80 border border-slate-800 flex items-center justify-between gap-3">
+              <div className="p-4 rounded-xl bg-dark-950/80 dark:bg-dark-950/80 light:bg-slate-50 border border-slate-800 dark:border-slate-800 light:border-slate-200 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 overflow-hidden">
                   <div className="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div className="truncate">
                     <span className="text-[10px] font-mono text-slate-400 block uppercase">
-                      University Email
+                      Official University Email
                     </span>
                     <a
                       href={`mailto:${profile.email}`}
-                      className="font-mono text-xs sm:text-sm text-white hover:text-cyan-300 transition-colors truncate block"
+                      className="font-mono text-xs sm:text-sm font-bold text-white dark:text-white light:text-slate-900 hover:text-cyan-400 transition-colors truncate block"
                     >
                       {profile.email}
                     </a>
@@ -120,7 +119,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
 
                 <button
                   onClick={copyEmailToClipboard}
-                  className="p-2 rounded-lg bg-dark-900 border border-slate-700 text-slate-300 hover:text-cyan-300 hover:border-cyan-400 transition-all cursor-pointer"
+                  className="p-2 rounded-lg bg-dark-900 dark:bg-dark-900 light:bg-white border border-slate-700 dark:border-slate-700 light:border-slate-300 text-slate-300 dark:text-slate-300 light:text-slate-700 hover:text-cyan-400 hover:border-cyan-400 transition-all cursor-pointer shadow-sm"
                   title="Copy email to clipboard"
                 >
                   {copiedEmail ? (
@@ -131,13 +130,24 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                 </button>
               </div>
 
+              {/* Roll Number Card */}
+              <div className="p-3.5 rounded-xl bg-dark-950/50 dark:bg-dark-950/50 light:bg-slate-50 border border-slate-800 dark:border-slate-800 light:border-slate-200 flex items-center justify-between text-xs font-mono">
+                <span className="text-slate-400 flex items-center gap-1.5">
+                  <Hash className="w-3.5 h-3.5 text-cyan-400" />
+                  STUDENT ROLL NUMBER:
+                </span>
+                <span className="font-bold text-white dark:text-white light:text-slate-900 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20">
+                  {profile.rollNumber}
+                </span>
+              </div>
+
               {/* Social Channels List */}
               <div className="space-y-3 font-mono text-xs">
                 <a
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-dark-950/60 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all group"
+                  className="flex items-center justify-between p-3.5 rounded-xl bg-dark-950/60 dark:bg-dark-950/60 light:bg-slate-50 border border-slate-800 dark:border-slate-800 light:border-slate-200 text-slate-300 dark:text-slate-300 light:text-slate-700 hover:text-white dark:hover:text-white light:hover:text-slate-900 hover:border-slate-700 transition-all group"
                 >
                   <div className="flex items-center gap-2.5">
                     <Github className="w-4 h-4 text-cyan-400" />
@@ -150,7 +160,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-dark-950/60 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all group"
+                  className="flex items-center justify-between p-3.5 rounded-xl bg-dark-950/60 dark:bg-dark-950/60 light:bg-slate-50 border border-slate-800 dark:border-slate-800 light:border-slate-200 text-slate-300 dark:text-slate-300 light:text-slate-700 hover:text-white dark:hover:text-white light:hover:text-slate-900 hover:border-slate-700 transition-all group"
                 >
                   <div className="flex items-center gap-2.5">
                     <Linkedin className="w-4 h-4 text-blue-400" />
@@ -164,7 +174,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                     sound.playClick();
                     onOpenResume();
                   }}
-                  className="w-full flex items-center justify-between p-3.5 rounded-xl bg-dark-950/60 border border-slate-800 text-slate-300 hover:text-white hover:border-cyan-500/40 transition-all group cursor-pointer"
+                  className="w-full flex items-center justify-between p-3.5 rounded-xl bg-dark-950/60 dark:bg-dark-950/60 light:bg-slate-50 border border-slate-800 dark:border-slate-800 light:border-slate-200 text-slate-300 dark:text-slate-300 light:text-slate-700 hover:text-white dark:hover:text-white light:hover:text-slate-900 hover:border-cyan-500/40 transition-all group cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
                     <FileText className="w-4 h-4 text-violet-400" />
@@ -177,8 +187,8 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
           </div>
 
           {/* Right Column: Working Contact Form */}
-          <div className="lg:col-span-7 bg-dark-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl relative">
-            <div className="flex items-center gap-2 font-mono text-xs text-slate-400 uppercase tracking-wider mb-6 pb-3 border-b border-slate-800">
+          <div className="lg:col-span-7 bg-dark-900 dark:bg-dark-900 light:bg-white border border-slate-800 dark:border-slate-800 light:border-slate-200 rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+            <div className="flex items-center gap-2 font-mono text-xs text-slate-400 dark:text-slate-400 light:text-slate-500 uppercase tracking-wider mb-6 pb-3 border-b border-slate-800 dark:border-slate-800 light:border-slate-200">
               <MessageSquare className="w-4 h-4 text-cyan-400" />
               <span>SEND A TRANSMISSION</span>
             </div>
@@ -186,7 +196,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono text-slate-300 mb-1.5 uppercase">
+                  <label className="block text-xs font-mono text-slate-300 dark:text-slate-300 light:text-slate-700 mb-1.5 uppercase">
                     Your Name *
                   </label>
                   <input
@@ -195,12 +205,12 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. Alex Rivera"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400 font-mono text-xs transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 dark:bg-dark-950 light:bg-slate-50 border border-slate-800 dark:border-slate-800 light:border-slate-300 text-white dark:text-white light:text-slate-900 placeholder-slate-500 focus:outline-none focus:border-cyan-400 font-mono text-xs transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono text-slate-300 mb-1.5 uppercase">
+                  <label className="block text-xs font-mono text-slate-300 dark:text-slate-300 light:text-slate-700 mb-1.5 uppercase">
                     Email Address *
                   </label>
                   <input
@@ -209,13 +219,13 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="alex@domain.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400 font-mono text-xs transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 dark:bg-dark-950 light:bg-slate-50 border border-slate-800 dark:border-slate-800 light:border-slate-300 text-white dark:text-white light:text-slate-900 placeholder-slate-500 focus:outline-none focus:border-cyan-400 font-mono text-xs transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-slate-300 mb-1.5 uppercase">
+                <label className="block text-xs font-mono text-slate-300 dark:text-slate-300 light:text-slate-700 mb-1.5 uppercase">
                   Subject / Topic
                 </label>
                 <input
@@ -223,12 +233,12 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                   placeholder="e.g. Research Collaboration / Rover Vision Inquiries"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400 font-mono text-xs transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 dark:bg-dark-950 light:bg-slate-50 border border-slate-800 dark:border-slate-800 light:border-slate-300 text-white dark:text-white light:text-slate-900 placeholder-slate-500 focus:outline-none focus:border-cyan-400 font-mono text-xs transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-slate-300 mb-1.5 uppercase">
+                <label className="block text-xs font-mono text-slate-300 dark:text-slate-300 light:text-slate-700 mb-1.5 uppercase">
                   Message *
                 </label>
                 <textarea
@@ -237,7 +247,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Describe your project, question, or problem space..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400 font-mono text-xs transition-colors resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 dark:bg-dark-950 light:bg-slate-50 border border-slate-800 dark:border-slate-800 light:border-slate-300 text-white dark:text-white light:text-slate-900 placeholder-slate-500 focus:outline-none focus:border-cyan-400 font-mono text-xs transition-colors resize-none"
                 />
               </div>
 
@@ -256,7 +266,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                   </div>
                   <p className="text-[11px] text-slate-300">
                     If your local mail client didn&apos;t automatically open, feel free to directly send your message to{' '}
-                    <strong className="text-white">{profile.email}</strong>.
+                    <strong className="text-white dark:text-white light:text-slate-900">{profile.email}</strong>.
                   </p>
                 </div>
               )}
