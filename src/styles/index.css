@@ -245,6 +245,99 @@ html.light ::-webkit-scrollbar-thumb {
   animation: pulseGlowRing 2s ease-in-out infinite;
 }
 
+/* Compositor-driven, zero-lag character roaming paths */
+@keyframes roamDoraemon {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-35vw, -50px, 0);
+  }
+  50% {
+    transform: translate3d(-68vw, -10px, 0) scaleX(-1);
+  }
+  75% {
+    transform: translate3d(-35vw, -70px, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-roam-doraemon {
+  animation: roamDoraemon 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes roamShinchan {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  45% {
+    transform: translate3d(-70vw, 0, 0);
+  }
+  50% {
+    transform: translate3d(-70vw, 0, 0) scaleX(-1);
+  }
+  95% {
+    transform: translate3d(0, 0, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-roam-shinchan {
+  animation: roamShinchan 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes roamIronman {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  30% {
+    transform: translate3d(-38vw, -120px, 0);
+  }
+  50% {
+    transform: translate3d(-68vw, -30px, 0) scaleX(-1);
+  }
+  80% {
+    transform: translate3d(-30vw, -140px, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-roam-ironman {
+  animation: roamIronman 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes roamSpiderman {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-32vw, -80px, 0);
+  }
+  50% {
+    transform: translate3d(-66vw, 0, 0) scaleX(-1);
+  }
+  75% {
+    transform: translate3d(-32vw, -80px, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-roam-spiderman {
+  animation: roamSpiderman 13s ease-in-out infinite;
+  will-change: transform;
+}
+
 /* Tech Grid Overlays */
 html.dark .tech-grid-bg {
   background-image: linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
