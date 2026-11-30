@@ -8,7 +8,7 @@ export const profile = {
   graduatingYear: '2029',
   location: 'Sri City, Andhra Pradesh, India',
   email: 'chahat.s25@iiits.in',
-  github: 'https://github.com/chahatsharma',
+  github: 'https://github.com/ChahatSharma221107',
   linkedin: 'https://linkedin.com/in/chahatsharma',
   tagline: 'AN INTERFACE TO MY WORLD.',
   alternativeHeadline: 'BUILDING INTELLIGENCE. ENGINEERING POSSIBILITIES.',

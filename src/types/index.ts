@@ -17,7 +17,18 @@ export interface Project {
   technologies: string[];
   myContribution: string;
   status: 'In Progress' | 'Completed' | 'Research & Prototyping' | 'Active Exploration';
-  imagePlaceholderType: 'rover' | 'gridworld' | 'mandimitra' | 'health' | 'vendor' | 'pattern' | 'student' | 'samrat' | 'cipher';
+  imagePlaceholderType:
+    | 'rover'
+    | 'gridworld'
+    | 'mandimitra'
+    | 'health'
+    | 'vendor'
+    | 'pattern'
+    | 'student'
+    | 'samrat'
+    | 'cipher'
+    | 'placement'
+    | 'nasiko';
   githubUrl: string;
   liveDemoUrl?: string;
   highlights: string[];

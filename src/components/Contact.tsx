@@ -151,7 +151,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                 >
                   <div className="flex items-center gap-2.5">
                     <Github className="w-4 h-4 text-cyan-400" />
-                    <span>GITHUB // @chahatsharma</span>
+                    <span>GITHUB // @ChahatSharma221107</span>
                   </div>
                   <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-cyan-400" />
                 </a>
