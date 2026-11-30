@@ -11,11 +11,12 @@ import {
   CheckCircle2,
   Gift,
   MessageSquare,
+  Navigation,
 } from 'lucide-react';
 import { useGame } from '../context/GameContext';
 import { projects } from '../data/projects';
 import { charactersData } from '../data/characters';
-import { CharacterSVG } from './characters/CharacterSVGs';
+import { CharacterSVG, CharacterAction } from './characters/CharacterSVGs';
 import { sound } from '../utils/sound';
 import confetti from 'canvas-confetti';
 
@@ -42,7 +43,13 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
   const [cheatInput, setCheatInput] = useState('');
   const [cheatFeedback, setCheatFeedback] = useState<string | null>(null);
   const [corePulsing, setCorePulsing] = useState(false);
-  const [heroChatQuote, setHeroChatQuote] = useState<{ name: string; quote: string } | null>(null);
+  const [heroChatQuote, setHeroChatQuote] = useState<{ name: string; quote: string; tag?: string } | null>(null);
+  const [cardActions, setCardActions] = useState<Record<string, CharacterAction>>({
+    shinchan: 'dancing',
+    doraemon: 'flying',
+    ironman: 'flying',
+    spiderman: 'swinging',
+  });
 
   const handleCoreClick = (e: React.MouseEvent<HTMLDivElement>) => {
     sound.playClick();
@@ -106,6 +113,17 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
 
   const handleHeroLoungeInteract = (id: 'shinchan' | 'doraemon' | 'ironman' | 'spiderman', e: React.MouseEvent) => {
     sound.playSuccess();
+    sound.playCharacterVoice(id);
+
+    // Trigger trick action on this card
+    setCardActions((prev) => ({ ...prev, [id]: 'trick' }));
+    setTimeout(() => {
+      setCardActions((prev) => ({
+        ...prev,
+        [id]: id === 'shinchan' ? 'dancing' : id === 'spiderman' ? 'swinging' : 'flying',
+      }));
+    }, 1500);
+
     const hero = charactersData[id];
     const quotes = [...hero.dialogues.welcome, ...hero.dialogues.idle, ...hero.dialogues.easterEggs];
     const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
@@ -117,6 +135,32 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
       particleCount: 40,
       spread: 50,
       origin: { y: 0.7 },
+    });
+  };
+
+  const handleSummonToRoam = (id: 'shinchan' | 'doraemon' | 'ironman' | 'spiderman', e: React.MouseEvent) => {
+    e.stopPropagation();
+    sound.playSuccess();
+    sound.playCharacterVoice(id);
+
+    window.dispatchEvent(
+      new CustomEvent('summon-multiverse-hero', {
+        detail: { charId: id, action: id === 'shinchan' ? 'walking' : id === 'spiderman' ? 'swinging' : 'flying' },
+      })
+    );
+
+    const hero = charactersData[id];
+    setHeroChatQuote({
+      name: hero.name,
+      quote: `Deployed to screen! Watch me roam across the viewport!`,
+    });
+
+    addPoints(15, e.clientX, e.clientY, `[${hero.name.toUpperCase()} ROAM SUMMON +15]`);
+
+    confetti({
+      particleCount: 30,
+      spread: 60,
+      origin: { y: 0.8 },
     });
   };
 
@@ -349,11 +393,15 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
               return (
                 <div
                   key={charKey}
-                  className="p-5 rounded-2xl bg-dark-950/70 dark:bg-dark-950/70 light:bg-slate-50 border border-slate-800 dark:border-slate-800 light:border-slate-200 hover:border-cyan-400 transition-all duration-300 flex flex-col items-center text-center group shadow-md hover:-translate-y-1"
+                  className="p-5 rounded-2xl bg-dark-950/70 dark:bg-dark-950/70 light:bg-slate-50 border border-slate-800 dark:border-slate-800 light:border-slate-200 hover:border-cyan-400 transition-all duration-300 flex flex-col items-center text-center group shadow-md hover:-translate-y-1 relative"
                 >
-                  {/* Animated Avatar */}
+                  {/* Animated Avatar with Live Card Action */}
                   <div className="w-24 h-24 mb-3 flex items-center justify-center animate-float-slow">
-                    <CharacterSVG id={charKey} className="w-20 h-24 group-hover:scale-110 transition-transform" />
+                    <CharacterSVG
+                      id={charKey}
+                      className="w-20 h-24 group-hover:scale-110 transition-transform"
+                      action={cardActions[charKey]}
+                    />
                   </div>
 
                   <span
@@ -370,18 +418,29 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
                     {char.universe}
                   </p>
 
-                  <button
-                    onClick={(e) => handleHeroLoungeInteract(charKey, e)}
-                    className="w-full mt-auto py-2 px-3 rounded-xl font-mono text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
-                    style={{
-                      backgroundColor: char.accentBg,
-                      color: char.themeColor,
-                      border: `1px solid ${char.themeColor}50`,
-                    }}
-                  >
-                    <MessageSquare className="w-3.5 h-3.5" />
-                    <span>CHAT & BOOST (+25)</span>
-                  </button>
+                  {/* Dual Action Buttons: Chat & Trick / Summon to Roam */}
+                  <div className="w-full mt-auto space-y-2">
+                    <button
+                      onClick={(e) => handleHeroLoungeInteract(charKey, e)}
+                      className="w-full py-2 px-3 rounded-xl font-mono text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer hover:brightness-110"
+                      style={{
+                        backgroundColor: char.accentBg,
+                        color: char.themeColor,
+                        border: `1px solid ${char.themeColor}50`,
+                      }}
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      <span>CHAT & TRICK (+25)</span>
+                    </button>
+
+                    <button
+                      onClick={(e) => handleSummonToRoam(charKey, e)}
+                      className="w-full py-1.5 px-3 rounded-xl font-mono text-[11px] font-semibold bg-dark-900/90 dark:bg-dark-900/90 light:bg-white border border-slate-700/80 hover:border-cyan-400 text-slate-300 hover:text-cyan-300 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    >
+                      <Navigation className="w-3 h-3 text-cyan-400" />
+                      <span>SUMMON TO ROAM</span>
+                    </button>
+                  </div>
                 </div>
               );
             })}

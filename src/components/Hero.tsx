@@ -117,20 +117,55 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               </button>
             </div>
 
-            {/* System Status Chips */}
-            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800/80 dark:border-slate-800 light:border-slate-200 text-[11px] font-mono text-slate-400 dark:text-slate-400 light:text-slate-500">
-              <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                <span>CORE: ONLINE</span>
+            {/* System Status Chips & Multiverse Companions Summon Bar */}
+            <div className="space-y-3 pt-4 border-t border-slate-800/80 dark:border-slate-800 light:border-slate-200">
+              <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-slate-400 dark:text-slate-400 light:text-slate-500">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span>CORE: ONLINE</span>
+                </div>
+                <span>•</span>
+                <div className="flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  <span>ROLL NO: S20250010044</span>
+                </div>
+                <span>•</span>
+                <div className="text-slate-500">
+                  <span>IIIT SRI CITY // BATCH OF 2029</span>
+                </div>
               </div>
-              <span>•</span>
-              <div className="flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                <span>ROLL NO: S20250010044</span>
-              </div>
-              <span>•</span>
-              <div className="text-slate-500">
-                <span>IIIT SRI CITY // BATCH OF 2029</span>
+
+              {/* Quick Companion Summon Bar */}
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-cyan-400" />
+                  SUMMON COMPANION:
+                </span>
+                {[
+                  { id: 'doraemon', label: '🐱 Doraemon', color: '#00f2fe' },
+                  { id: 'shinchan', label: '👦 Shinchan', color: '#f59e0b' },
+                  { id: 'ironman', label: '🦾 Iron Man', color: '#ef4444' },
+                  { id: 'spiderman', label: '🕷️ Spider-Man', color: '#3b82f6' },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      sound.playClick();
+                      sound.playCharacterVoice(item.id as 'shinchan' | 'doraemon' | 'ironman' | 'spiderman');
+                      window.dispatchEvent(
+                        new CustomEvent('summon-multiverse-hero', {
+                          detail: {
+                            charId: item.id,
+                            action: item.id === 'shinchan' ? 'walking' : item.id === 'spiderman' ? 'swinging' : 'flying',
+                          },
+                        })
+                      );
+                    }}
+                    className="px-2.5 py-1 rounded-lg text-[10px] font-mono font-semibold bg-dark-900/80 dark:bg-dark-900/80 light:bg-white border border-slate-800 dark:border-slate-800 light:border-slate-300 hover:border-cyan-400 text-slate-300 hover:text-white transition-all shadow-sm hover:scale-105 cursor-pointer flex items-center gap-1"
+                  >
+                    <span>{item.label}</span>
+                  </button>
+                ))}
               </div>
             </div>
           </div>
