@@ -398,7 +398,7 @@ export const MultiverseCompanion: React.FC = () => {
             <div className={`relative ${mode === 'docked' ? 'animate-float-slow' : ''} group-hover:scale-110 transition-transform`}>
               <RealCharacterAvatar
                 id={activeCharId}
-                className="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_8px_20px_rgba(0,0,0,0.5)]"
+                className="w-24 h-32 sm:w-28 sm:h-36"
                 isPulsing={isPulsing}
                 action={action}
               />

@@ -134,6 +134,127 @@ html.light ::-webkit-scrollbar-thumb {
   transform-origin: 75px 120px;
 }
 
+/* Full Freestanding Character Limb & Walk Animations */
+@keyframes characterWalkCycle {
+  0% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  25% {
+    transform: translateY(-8px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(4deg);
+  }
+  75% {
+    transform: translateY(-8px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+}
+
+.animate-character-walk {
+  animation: characterWalkCycle 0.65s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes characterLegStepLeft {
+  0% {
+    transform: rotate(-18deg) translateY(-2px);
+  }
+  50% {
+    transform: rotate(20deg) translateY(0px);
+  }
+  100% {
+    transform: rotate(-18deg) translateY(-2px);
+  }
+}
+
+.animate-limb-leg-left {
+  animation: characterLegStepLeft 0.65s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes characterLegStepRight {
+  0% {
+    transform: rotate(20deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-18deg) translateY(-2px);
+  }
+  100% {
+    transform: rotate(20deg) translateY(0px);
+  }
+}
+
+.animate-limb-leg-right {
+  animation: characterLegStepRight 0.65s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes characterArmSwingLeft {
+  0% {
+    transform: rotate(22deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+  100% {
+    transform: rotate(22deg);
+  }
+}
+
+.animate-limb-arm-left {
+  animation: characterArmSwingLeft 0.65s ease-in-out infinite;
+  transform-origin: top right;
+}
+
+@keyframes characterArmSwingRight {
+  0% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+  100% {
+    transform: rotate(-22deg);
+  }
+}
+
+.animate-limb-arm-right {
+  animation: characterArmSwingRight 0.65s ease-in-out infinite;
+  transform-origin: top left;
+}
+
+@keyframes characterArmWaveDance {
+  0%, 100% {
+    transform: rotate(-28deg) scaleY(1.05);
+  }
+  50% {
+    transform: rotate(28deg) scaleY(0.95);
+  }
+}
+
+.animate-arm-dance {
+  animation: characterArmWaveDance 0.45s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes shadowStepPulse {
+  0%, 50%, 100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.6;
+  }
+  25%, 75% {
+    transform: scaleX(0.75) scaleY(0.6);
+    opacity: 0.35;
+  }
+}
+
+.animate-shadow-step {
+  animation: shadowStepPulse 0.65s ease-in-out infinite;
+}
+
 @keyframes copterBladeFast {
   0% {
     transform: scaleX(1);

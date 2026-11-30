@@ -418,11 +418,11 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
                   key={charKey}
                   className="p-5 rounded-2xl bg-dark-950/70 dark:bg-dark-950/70 light:bg-slate-50 border border-slate-800 dark:border-slate-800 light:border-slate-200 hover:border-cyan-400 transition-all duration-300 flex flex-col items-center text-center group shadow-md hover:-translate-y-1 relative"
                 >
-                  {/* Real Character Avatar with Holographic Glow */}
-                  <div className="w-24 h-24 mb-3 flex items-center justify-center animate-float-slow">
+                  {/* Real Freestanding Character with Moving Limbs & FX */}
+                  <div className="w-28 h-36 mb-3 flex items-center justify-center">
                     <RealCharacterAvatar
                       id={charKey}
-                      className="w-20 h-20 group-hover:scale-110 transition-transform"
+                      className="w-28 h-36 group-hover:scale-105 transition-transform"
                       action={cardActions[charKey]}
                     />
                   </div>

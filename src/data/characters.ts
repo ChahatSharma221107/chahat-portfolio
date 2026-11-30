@@ -34,7 +34,7 @@ export const charactersData: Record<string, CharacterProfile> = {
     themeColor: '#00f2fe',
     accentBg: 'rgba(0, 242, 254, 0.15)',
     badge: '22ND CENTURY TECH',
-    image: '/characters/doraemon.jpg',
+    image: '/characters/doraemon.png',
     dialogues: {
       welcome: [
         "Hello! I am Doraemon! My 4D pocket is ready to assist your journey through CHAHAT.SYS!",
@@ -78,7 +78,7 @@ export const charactersData: Record<string, CharacterProfile> = {
     themeColor: '#f59e0b',
     accentBg: 'rgba(245, 158, 11, 0.15)',
     badge: 'CHEEKY COMPANION',
-    image: '/characters/shinchan.jpg',
+    image: '/characters/shinchan.png',
     dialogues: {
       welcome: [
         "Ohohoho! Welcome to Chahat's world! Are you as cool as Action Mask?!",
@@ -122,7 +122,7 @@ export const charactersData: Record<string, CharacterProfile> = {
     themeColor: '#ef4444',
     accentBg: 'rgba(239, 68, 68, 0.15)',
     badge: 'STARK INDUSTRIES',
-    image: '/characters/ironman.jpg',
+    image: '/characters/ironman.png',
     dialogues: {
       welcome: [
         "Jarvis, scan this workspace. Impressive setup, Chahat. Reminds me of my Malibu garage.",
@@ -166,7 +166,7 @@ export const charactersData: Record<string, CharacterProfile> = {
     themeColor: '#3b82f6',
     accentBg: 'rgba(59, 130, 246, 0.15)',
     badge: 'WEB-SLINGER',
-    image: '/characters/spiderman.jpg',
+    image: '/characters/spiderman.png',
     dialogues: {
       welcome: [
         "Hey everyone! Spider-Man swinging by IIIT Sri City! Nice portfolio, Chahat!",
@@ -210,7 +210,7 @@ export const charactersData: Record<string, CharacterProfile> = {
     themeColor: '#a855f7',
     accentBg: 'rgba(168, 85, 247, 0.15)',
     badge: 'THE DARK KNIGHT',
-    image: '/characters/batman.jpg',
+    image: '/characters/batman.png',
     dialogues: {
       welcome: [
         "I am vengeance. I am the night. I am inspecting Chahat's engineering terminal.",
@@ -253,7 +253,7 @@ export const charactersData: Record<string, CharacterProfile> = {
     themeColor: '#2563eb',
     accentBg: 'rgba(37, 99, 235, 0.15)',
     badge: 'FIRST AVENGER',
-    image: '/characters/captainamerica.jpg',
+    image: '/characters/captainamerica.png',
     dialogues: {
       welcome: [
         "I can do this all day. Welcome to Chahat Sharma's engineering laboratory!",
@@ -296,7 +296,7 @@ export const charactersData: Record<string, CharacterProfile> = {
     themeColor: '#e11d48',
     accentBg: 'rgba(225, 29, 72, 0.15)',
     badge: 'AMAZONIAN PRINCESS',
-    image: '/characters/wonderwoman.jpg',
+    image: '/characters/wonderwoman.png',
     dialogues: {
       welcome: [
         "By the gods! Welcome to this sanctuary of intelligence and innovation.",
