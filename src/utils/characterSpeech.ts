@@ -18,44 +18,44 @@ interface VoiceConfig {
 
 const VOICE_SPEECH_SETTINGS: Record<CharacterKey, VoiceConfig> = {
   shinchan: {
-    pitch: 1.85,
-    rate: 1.22,
+    pitch: 1.4,
+    rate: 0.92,
     gender: 'female',
     preferredVoiceNames: ['Junior', 'Sandy', 'Flo', 'Samantha', 'Google US English'],
   },
   doraemon: {
-    pitch: 1.65,
-    rate: 1.12,
+    pitch: 1.35,
+    rate: 0.92,
     gender: 'female',
     preferredVoiceNames: ['Samantha', 'Victoria', 'Karen', 'Tessa', 'Google US English'],
   },
   ironman: {
-    pitch: 0.88,
-    rate: 1.15,
+    pitch: 0.92,
+    rate: 0.94,
     gender: 'male',
     preferredVoiceNames: ['Daniel', 'Alex', 'Reed', 'Fred', 'Google UK English Male', 'Google US English'],
   },
   spiderman: {
-    pitch: 1.25,
-    rate: 1.18,
+    pitch: 1.1,
+    rate: 0.95,
     gender: 'male',
     preferredVoiceNames: ['Eddy', 'Flo', 'Aaron', 'Alex', 'Google US English'],
   },
   batman: {
-    pitch: 0.45,
-    rate: 0.82,
+    pitch: 0.5,
+    rate: 0.8,
     gender: 'male',
     preferredVoiceNames: ['Fred', 'Ralph', 'Bad News', 'Daniel', 'Alex', 'Google US English'],
   },
   captainamerica: {
-    pitch: 0.85,
-    rate: 0.95,
+    pitch: 0.88,
+    rate: 0.9,
     gender: 'male',
     preferredVoiceNames: ['Daniel', 'Alex', 'Reed', 'Google UK English Male', 'Google US English'],
   },
   wonderwoman: {
-    pitch: 1.1,
-    rate: 0.95,
+    pitch: 1.05,
+    rate: 0.9,
     gender: 'female',
     preferredVoiceNames: ['Samantha', 'Victoria', 'Moira', 'Fiona', 'Karen', 'Google US English'],
   },
@@ -168,7 +168,7 @@ class CharacterSpeechManager {
       try {
         const audio = new Audio(audioUrl);
         this.currentAudio = audio;
-        audio.volume = 0.95;
+        audio.volume = 1.0;
 
         audio.onplay = () => {
           this.setSpeaking(true);

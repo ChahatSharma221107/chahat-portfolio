@@ -1,46 +1,47 @@
 import os
 import re
+import asyncio
 import subprocess
-import hashlib
 import json
+import edge_tts
 
 os.makedirs('public/audio/characters', exist_ok=True)
 
 VOICE_CONFIGS = {
     'shinchan': {
-        'voice': 'Junior',
-        'rate': '170',
-        'filter': 'asetrate=44100*1.32,aresample=44100,atempo=0.86,equalizer=f=2000:width_type=h:width=1000:g=5'
+        'voice': 'en-US-AnaNeural',
+        'rate': '-5%',
+        'pitch': '+14Hz'
     },
     'doraemon': {
-        'voice': 'Samantha',
-        'rate': '185',
-        'filter': 'asetrate=44100*1.28,aresample=44100,atempo=0.88,chorus=0.6:0.8:30:0.35:0.25:2'
+        'voice': 'en-US-JennyNeural',
+        'rate': '-6%',
+        'pitch': '+12Hz'
     },
     'ironman': {
-        'voice': 'Daniel',
-        'rate': '185',
-        'filter': 'highpass=f=280,lowpass=f=3600,equalizer=f=1700:width_type=h:width=800:g=6,aecho=0.8:0.7:12:0.25'
+        'voice': 'en-US-BrianNeural',
+        'rate': '-4%',
+        'pitch': '-2Hz'
     },
     'spiderman': {
-        'voice': 'Eddy (English (US))',
-        'rate': '195',
-        'filter': 'asetrate=44100*1.08,aresample=44100,atempo=0.96,treble=g=4:f=3200'
+        'voice': 'en-US-SteffanNeural',
+        'rate': '-2%',
+        'pitch': '+3Hz'
     },
     'batman': {
-        'voice': 'Fred',
-        'rate': '130',
-        'filter': 'asetrate=44100*0.78,aresample=44100,atempo=1.2,bass=g=10:f=90'
+        'voice': 'en-US-ChristopherNeural',
+        'rate': '-12%',
+        'pitch': '-20Hz'
     },
     'captainamerica': {
-        'voice': 'Daniel',
-        'rate': '155',
-        'filter': 'equalizer=f=180:width_type=h:width=100:g=4,equalizer=f=2400:width_type=h:width=1000:g=2'
+        'voice': 'en-US-GuyNeural',
+        'rate': '-6%',
+        'pitch': '-4Hz'
     },
     'wonderwoman': {
-        'voice': 'Samantha',
-        'rate': '160',
-        'filter': 'equalizer=f=260:width_type=h:width=150:g=3,equalizer=f=3000:width_type=h:width=1200:g=2'
+        'voice': 'en-US-EmmaNeural',
+        'rate': '-5%',
+        'pitch': '+0Hz'
     }
 }
 
@@ -51,6 +52,34 @@ SPECIAL_LINES = [
     "Deployed to screen! Watch me roam across the viewport!"
 ]
 
+def prepare_text_for_speech(text: str) -> str:
+    t = text.strip()
+    t = t.replace('CHAHAT.SYS', 'Chahat Systems')
+    t = t.replace('9x6', '9 by 6')
+    t = t.replace('+25 PTS', 'plus 25 points')
+    t = t.replace('+25', 'plus 25 points')
+    t = t.replace('+30 PTS', 'plus 30 points')
+    t = t.replace('+35 PTS', 'plus 35 points')
+    t = t.replace('+40 PTS', 'plus 40 points')
+    t = t.replace('+35', 'plus 35 points')
+    t = t.replace('+40', 'plus 40 points')
+    t = t.replace('+30', 'plus 30 points')
+    t = t.replace('+15 PTS', 'plus 15 points')
+    t = t.replace('+15', 'plus 15 points')
+    t = t.replace('YOLOv8n', 'YOLO v8 nano')
+    t = t.replace('YOLOv8', 'YOLO v8')
+    t = t.replace('MDP', 'M D P')
+    t = t.replace('DQN', 'D Q N')
+    t = t.replace('OCR', 'O C R')
+    t = t.replace('QR', 'Q R')
+    t = t.replace('ROS', 'R O S')
+    t = t.replace('IIIT Sri City', 'Triple I T Sri City')
+    t = t.replace('Buri Buri Zaemon', 'Buri Buri Zaymon')
+    t = t.replace('Misae', 'Misa-ae')
+    t = t.replace('Dorayaki', 'Dora-yaki')
+    t = t.replace('Take-Copter', 'Take-copter')
+    return t
+
 with open('src/data/characters.ts') as f:
     text = f.read()
 
@@ -58,59 +87,66 @@ char_blocks = re.findall(r'(\w+):\s*\{[\s\S]*?id:\s*\'(\w+)\'[\s\S]*?dialogues:\
 
 manifest = {}
 
-for key, char_id, diag_text in char_blocks:
-    if char_id not in VOICE_CONFIGS:
-        continue
-    cfg = VOICE_CONFIGS[char_id]
-    print(f"=== Generating audio for character: {char_id} ===")
-    
-    categories = re.findall(r'(\w+):\s*\[([\s\S]*?)\]', diag_text)
-    for cat_name, lines_text in categories:
-        lines = re.findall(r'\"([^\"]+)\"', lines_text)
-        for idx, line in enumerate(lines):
-            filename = f"{char_id}_{cat_name}_{idx}.mp3"
-            mp3_path = os.path.join('public/audio/characters', filename)
-            web_url = f"/audio/characters/{filename}"
-            
-            # Map by exact text
-            manifest_key = f"{char_id}::{line.strip()}"
-            manifest[manifest_key] = web_url
-            
-            if not os.path.exists(mp3_path) or os.path.getsize(mp3_path) < 1000:
-                aiff = f"/tmp/{char_id}_{cat_name}_{idx}.aiff"
+async def generate_all():
+    for key, char_id, diag_text in char_blocks:
+        if char_id not in VOICE_CONFIGS:
+            continue
+        cfg = VOICE_CONFIGS[char_id]
+        print(f"\n=== Generating neural voice for: {char_id} ({cfg['voice']}) ===")
+        
+        categories = re.findall(r'(\w+):\s*\[([\s\S]*?)\]', diag_text)
+        for cat_name, lines_text in categories:
+            lines = re.findall(r'\"([^\"]+)\"', lines_text)
+            for idx, line in enumerate(lines):
+                filename = f"{char_id}_{cat_name}_{idx}.mp3"
+                mp3_path = os.path.join('public/audio/characters', filename)
+                raw_path = f"/tmp/raw_{filename}"
+                web_url = f"/audio/characters/{filename}"
+                
+                manifest_key = f"{char_id}::{line.strip()}"
+                manifest[manifest_key] = web_url
+                
+                spoken_text = prepare_text_for_speech(line)
                 try:
-                    subprocess.run(['say', '-v', cfg['voice'], '-r', cfg['rate'], '-o', aiff, line], check=True)
+                    comm = edge_tts.Communicate(spoken_text, cfg['voice'], rate=cfg['rate'], pitch=cfg['pitch'])
+                    await comm.save(raw_path)
+                    
+                    # Volume normalize & resample to 44.1kHz with ffmpeg
                     subprocess.run([
-                        'ffmpeg', '-y', '-i', aiff,
-                        '-af', cfg['filter'],
+                        'ffmpeg', '-y', '-i', raw_path,
+                        '-af', 'volume=1.3,aresample=44100',
                         mp3_path
                     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-                    if os.path.exists(aiff): os.remove(aiff)
+                    if os.path.exists(raw_path):
+                        os.remove(raw_path)
                     print(f"  [OK] {filename}")
                 except Exception as e:
                     print(f"  [ERROR] {filename}: {e}")
-            else:
-                print(f"  [EXISTS] {filename}")
 
-    # Generate special lines
-    for s_idx, s_line in enumerate(SPECIAL_LINES):
-        filename = f"{char_id}_special_{s_idx}.mp3"
-        mp3_path = os.path.join('public/audio/characters', filename)
-        web_url = f"/audio/characters/{filename}"
-        manifest[f"{char_id}::{s_line.strip()}"] = web_url
-        if not os.path.exists(mp3_path) or os.path.getsize(mp3_path) < 1000:
-            aiff = f"/tmp/{char_id}_spec_{s_idx}.aiff"
+        # Special action lines
+        for s_idx, s_line in enumerate(SPECIAL_LINES):
+            filename = f"{char_id}_special_{s_idx}.mp3"
+            mp3_path = os.path.join('public/audio/characters', filename)
+            raw_path = f"/tmp/raw_{filename}"
+            web_url = f"/audio/characters/{filename}"
+            manifest[f"{char_id}::{s_line.strip()}"] = web_url
+            
+            spoken_text = prepare_text_for_speech(s_line)
             try:
-                subprocess.run(['say', '-v', cfg['voice'], '-r', cfg['rate'], '-o', aiff, s_line], check=True)
+                comm = edge_tts.Communicate(spoken_text, cfg['voice'], rate=cfg['rate'], pitch=cfg['pitch'])
+                await comm.save(raw_path)
                 subprocess.run([
-                    'ffmpeg', '-y', '-i', aiff,
-                    '-af', cfg['filter'],
+                    'ffmpeg', '-y', '-i', raw_path,
+                    '-af', 'volume=1.3,aresample=44100',
                     mp3_path
                 ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-                if os.path.exists(aiff): os.remove(aiff)
+                if os.path.exists(raw_path):
+                    os.remove(raw_path)
                 print(f"  [OK SPECIAL] {filename}")
             except Exception as e:
                 print(f"  [ERROR SPECIAL] {filename}: {e}")
+
+asyncio.run(generate_all())
 
 # Write manifest TS file
 json_manifest = json.dumps(manifest, indent=2)
@@ -139,4 +175,4 @@ export function getCharacterVoiceAudio(charId: string, text: string): string | n
 with open('src/data/characterVoicesManifest.ts', 'w') as f:
     f.write(manifest_ts_content)
 
-print(f"\nManifest generated with {len(manifest)} mapped audio tracks in src/data/characterVoicesManifest.ts")
+print(f"\nManifest regenerated with {len(manifest)} neural voice tracks in src/data/characterVoicesManifest.ts")
