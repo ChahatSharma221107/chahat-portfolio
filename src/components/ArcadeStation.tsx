@@ -16,13 +16,15 @@ import {
 import { useGame } from '../context/GameContext';
 import { projects } from '../data/projects';
 import { charactersData } from '../data/characters';
-import { CharacterSVG, CharacterAction } from './characters/CharacterSVGs';
+import { RealCharacterAvatar, CharacterAction } from './characters/RealCharacterAvatar';
 import { sound } from '../utils/sound';
 import confetti from 'canvas-confetti';
 
 interface ArcadeStationProps {
   onOpenProject: (projectId: string) => void;
 }
+
+type HeroKey = 'shinchan' | 'doraemon' | 'ironman' | 'spiderman' | 'batman' | 'captainamerica' | 'wonderwoman';
 
 export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) => {
   const {
@@ -49,6 +51,9 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
     doraemon: 'flying',
     ironman: 'flying',
     spiderman: 'swinging',
+    batman: 'idle',
+    captainamerica: 'idle',
+    wonderwoman: 'idle',
   });
 
   const handleCoreClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -89,6 +94,21 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
       addPoints(120);
       setCheatFeedback('✓ SPIDER-SENSE TINGLING: +120 WEB SLINGER POINTS!');
       confetti({ particleCount: 70, spread: 60 });
+    } else if (clean === 'BATMAN' || clean === 'GOTHAM' || clean === 'WAYNE') {
+      sound.playSuccess();
+      addPoints(120);
+      setCheatFeedback('✓ BAT-SIGNAL ILLUMINATED: +120 WAYNE ENTERPRISES CREDITS!');
+      confetti({ particleCount: 70, spread: 60 });
+    } else if (clean === 'CAPTAINAMERICA' || clean === 'CAP' || clean === 'STEVE') {
+      sound.playSuccess();
+      addPoints(120);
+      setCheatFeedback('✓ VIBRANIUM SHIELD READY: +120 AVENGERS SUPER-SOLDIER POINTS!');
+      confetti({ particleCount: 70, spread: 60 });
+    } else if (clean === 'WONDERWOMAN' || clean === 'DIANA' || clean === 'THEMYSCIRA') {
+      sound.playSuccess();
+      addPoints(120);
+      setCheatFeedback('✓ LASSO OF TRUTH EMPOWERED: +120 AMAZONIAN CREDITS!');
+      confetti({ particleCount: 70, spread: 60 });
     } else if (clean === 'OVERCLOCK') {
       sound.playSuccess();
       addPoints(100);
@@ -104,14 +124,14 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
       confetti({ particleCount: 90, spread: 80 });
     } else {
       sound.playClick();
-      setCheatFeedback('✗ INVALID CODE. Try "DORAEMON", "SHINCHAN", "IRONMAN", "SPIDERMAN", or "CHAHAT2029"');
+      setCheatFeedback('✗ INVALID CODE. Try "DORAEMON", "BATMAN", "IRONMAN", "SPIDERMAN", "CAPTAINAMERICA", "WONDERWOMAN", or "CHAHAT2029"');
     }
 
     setCheatInput('');
     setTimeout(() => setCheatFeedback(null), 4500);
   };
 
-  const handleHeroLoungeInteract = (id: 'shinchan' | 'doraemon' | 'ironman' | 'spiderman', e: React.MouseEvent) => {
+  const handleHeroLoungeInteract = (id: HeroKey, e: React.MouseEvent) => {
     sound.playSuccess();
     sound.playCharacterVoice(id);
 
@@ -120,11 +140,11 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
     setTimeout(() => {
       setCardActions((prev) => ({
         ...prev,
-        [id]: id === 'shinchan' ? 'dancing' : id === 'spiderman' ? 'swinging' : 'flying',
+        [id]: id === 'shinchan' ? 'dancing' : id === 'spiderman' ? 'swinging' : id === 'doraemon' || id === 'ironman' ? 'flying' : 'idle',
       }));
     }, 1500);
 
-    const hero = charactersData[id];
+    const hero = charactersData[id] || charactersData['doraemon'];
     const quotes = [...hero.dialogues.welcome, ...hero.dialogues.idle, ...hero.dialogues.easterEggs];
     const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
     setHeroChatQuote({ name: hero.name, quote: randomQuote });
@@ -138,18 +158,21 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
     });
   };
 
-  const handleSummonToRoam = (id: 'shinchan' | 'doraemon' | 'ironman' | 'spiderman', e: React.MouseEvent) => {
+  const handleSummonToRoam = (id: HeroKey, e: React.MouseEvent) => {
     e.stopPropagation();
     sound.playSuccess();
     sound.playCharacterVoice(id);
 
     window.dispatchEvent(
       new CustomEvent('summon-multiverse-hero', {
-        detail: { charId: id, action: id === 'shinchan' ? 'walking' : id === 'spiderman' ? 'swinging' : 'flying' },
+        detail: {
+          charId: id,
+          action: id === 'shinchan' ? 'walking' : id === 'spiderman' ? 'swinging' : id === 'doraemon' || id === 'ironman' ? 'flying' : 'idle',
+        },
       })
     );
 
-    const hero = charactersData[id];
+    const hero = charactersData[id] || charactersData['doraemon'];
     setHeroChatQuote({
       name: hero.name,
       quote: `Deployed to screen! Watch me roam across the viewport!`,
@@ -386,20 +409,20 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
             </div>
           )}
 
-          {/* 4 Interactive Hero Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {(['doraemon', 'shinchan', 'ironman', 'spiderman'] as const).map((charKey) => {
+          {/* 7 Interactive Realistic Hero Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            {(['doraemon', 'shinchan', 'ironman', 'spiderman', 'batman', 'captainamerica', 'wonderwoman'] as const).map((charKey) => {
               const char = charactersData[charKey];
               return (
                 <div
                   key={charKey}
                   className="p-5 rounded-2xl bg-dark-950/70 dark:bg-dark-950/70 light:bg-slate-50 border border-slate-800 dark:border-slate-800 light:border-slate-200 hover:border-cyan-400 transition-all duration-300 flex flex-col items-center text-center group shadow-md hover:-translate-y-1 relative"
                 >
-                  {/* Animated Avatar with Live Card Action */}
+                  {/* Real Character Avatar with Holographic Glow */}
                   <div className="w-24 h-24 mb-3 flex items-center justify-center animate-float-slow">
-                    <CharacterSVG
+                    <RealCharacterAvatar
                       id={charKey}
-                      className="w-20 h-24 group-hover:scale-110 transition-transform"
+                      className="w-20 h-20 group-hover:scale-110 transition-transform"
                       action={cardActions[charKey]}
                     />
                   </div>

@@ -6,13 +6,14 @@ export interface CharacterVoiceLine {
 }
 
 export interface CharacterProfile {
-  id: 'shinchan' | 'doraemon' | 'ironman' | 'spiderman';
+  id: 'shinchan' | 'doraemon' | 'ironman' | 'spiderman' | 'batman' | 'captainamerica' | 'wonderwoman';
   name: string;
   subtitle: string;
   universe: string;
   themeColor: string;
   accentBg: string;
   badge: string;
+  image: string;
   dialogues: {
     welcome: string[];
     idle: string[];
@@ -25,49 +26,6 @@ export interface CharacterProfile {
 }
 
 export const charactersData: Record<string, CharacterProfile> = {
-  shinchan: {
-    id: 'shinchan',
-    name: 'Shinchan',
-    subtitle: 'Nohara Shinnosuke // Action Mask Superfan',
-    universe: 'Kasukabe Defense Force',
-    themeColor: '#f59e0b',
-    accentBg: 'rgba(245, 158, 11, 0.15)',
-    badge: 'CHEEKY COMPANION',
-    dialogues: {
-      welcome: [
-        "Ohohoho! Welcome to Chahat's world! Are you as cool as Action Mask?!",
-        "Hey hey, pretty visitor! Wanna share some Chocobi with me and Chahat?",
-        "Buri Buri Zaemon told me Chahat is building smart rovers! Can it find my hidden snacks?!",
-      ],
-      idle: [
-        "Doing the signature butt dance while you browse... Look at me wiggle!",
-        "Are we going to watch Action Mask next? Chahat's code has so many cool numbers!",
-        "Click me again and maybe I'll share a secret Kasukabe trick!",
-      ],
-      projects: [
-        "Ooh! That Agricultural Rover looks like a mini Action Tank! Can it detect broccoli? I dislike broccoli!",
-        "9x6 Grid World? My house has fewer obstacles than that! Watch out for the hazard traps!",
-        "MandiMitra? My mom Misae would love this to find cheap onions in Kasukabe!",
-      ],
-      arcade: [
-        "Overclock time! Spam that button faster than Hiroshi runs for the morning train!",
-        "Points, points, everywhere! Can I trade these for Chocobi boxes?!",
-      ],
-      research: [
-        "Computer Vision? Does that mean the computer can see me making funny faces?!",
-        "Reinforcement Learning sounds like when my mom tries to teach me table manners!",
-      ],
-      easterEggs: [
-        "ACTION BEAM! PEW PEW PEW! +30 Chocobi Points for you!",
-        "You found my secret chocolate snack stash! Take +25 Points!",
-      ],
-    },
-    funFacts: [
-      'Loves Chocobi biscuits and Action Mask.',
-      'Refuses to eat bell peppers and broccoli.',
-      'Master of the legendary "Buri Buri" dance.',
-    ],
-  },
   doraemon: {
     id: 'doraemon',
     name: 'Doraemon',
@@ -76,6 +34,7 @@ export const charactersData: Record<string, CharacterProfile> = {
     themeColor: '#00f2fe',
     accentBg: 'rgba(0, 242, 254, 0.15)',
     badge: '22ND CENTURY TECH',
+    image: '/characters/doraemon.jpg',
     dialogues: {
       welcome: [
         "Hello! I am Doraemon! My 4D pocket is ready to assist your journey through CHAHAT.SYS!",
@@ -111,6 +70,50 @@ export const charactersData: Record<string, CharacterProfile> = {
       'Earless cat robot produced in the Matsushiba Robot Factory.',
     ],
   },
+  shinchan: {
+    id: 'shinchan',
+    name: 'Shinchan',
+    subtitle: 'Nohara Shinnosuke // Action Mask Superfan',
+    universe: 'Kasukabe Defense Force',
+    themeColor: '#f59e0b',
+    accentBg: 'rgba(245, 158, 11, 0.15)',
+    badge: 'CHEEKY COMPANION',
+    image: '/characters/shinchan.jpg',
+    dialogues: {
+      welcome: [
+        "Ohohoho! Welcome to Chahat's world! Are you as cool as Action Mask?!",
+        "Hey hey, pretty visitor! Wanna share some Chocobi with me and Chahat?",
+        "Buri Buri Zaemon told me Chahat is building smart rovers! Can it find my hidden snacks?!",
+      ],
+      idle: [
+        "Doing the signature butt dance while you browse... Look at me wiggle!",
+        "Are we going to watch Action Mask next? Chahat's code has so many cool numbers!",
+        "Click me again and maybe I'll share a secret Kasukabe trick!",
+      ],
+      projects: [
+        "Ooh! That Agricultural Rover looks like a mini Action Tank! Can it detect broccoli? I dislike broccoli!",
+        "9x6 Grid World? My house has fewer obstacles than that! Watch out for the hazard traps!",
+        "MandiMitra? My mom Misae would love this to find cheap onions in Kasukabe!",
+      ],
+      arcade: [
+        "Overclock time! Spam that button faster than Hiroshi runs for the morning train!",
+        "Points, points, everywhere! Can I trade these for Chocobi boxes?!",
+      ],
+      research: [
+        "Computer Vision? Does that mean the computer can see me making funny faces?!",
+        "Reinforcement Learning sounds like when my mom tries to teach me table manners!",
+      ],
+      easterEggs: [
+        "ACTION BEAM! PEW PEW PEW! +30 Chocobi Points for you!",
+        "You found my secret chocolate snack stash! Take +25 Points!",
+      ],
+    },
+    funFacts: [
+      'Loves Chocobi biscuits and Action Mask.',
+      'Refuses to eat bell peppers and broccoli.',
+      'Master of the legendary "Buri Buri" dance.',
+    ],
+  },
   ironman: {
     id: 'ironman',
     name: 'Iron Man',
@@ -119,6 +122,7 @@ export const charactersData: Record<string, CharacterProfile> = {
     themeColor: '#ef4444',
     accentBg: 'rgba(239, 68, 68, 0.15)',
     badge: 'STARK INDUSTRIES',
+    image: '/characters/ironman.jpg',
     dialogues: {
       welcome: [
         "Jarvis, scan this workspace. Impressive setup, Chahat. Reminds me of my Malibu garage.",
@@ -162,6 +166,7 @@ export const charactersData: Record<string, CharacterProfile> = {
     themeColor: '#3b82f6',
     accentBg: 'rgba(59, 130, 246, 0.15)',
     badge: 'WEB-SLINGER',
+    image: '/characters/spiderman.jpg',
     dialogues: {
       welcome: [
         "Hey everyone! Spider-Man swinging by IIIT Sri City! Nice portfolio, Chahat!",
@@ -195,6 +200,135 @@ export const charactersData: Record<string, CharacterProfile> = {
       'Photographer, science prodigy, and member of the Avengers.',
       'Spider-Sense alerts him to imminent hazards before they occur.',
       'Invented custom chemical fluid for his wrist-mounted web shooters.',
+    ],
+  },
+  batman: {
+    id: 'batman',
+    name: 'Batman',
+    subtitle: 'Bruce Wayne // The Dark Knight / Gotham Vigilante',
+    universe: 'DC Comics / Wayne Enterprises',
+    themeColor: '#a855f7',
+    accentBg: 'rgba(168, 85, 247, 0.15)',
+    badge: 'THE DARK KNIGHT',
+    image: '/characters/batman.jpg',
+    dialogues: {
+      welcome: [
+        "I am vengeance. I am the night. I am inspecting Chahat's engineering terminal.",
+        "The Batcomputer analyzes 10,000 algorithmic threat vectors per second. Your vision pipeline shows real discipline.",
+        "In Gotham, systems either operate under extreme pressure or they fail. Let's see your code.",
+      ],
+      idle: [
+        "Standing watch from the shadows of IIIT Sri City. Keep building.",
+        "Lucius Fox would appreciate this level of systems architecture.",
+        "Every line of code is an obstacle removed between intent and justice.",
+      ],
+      projects: [
+        "Agricultural Rover with autonomous computer vision—could be adapted for thermal tactical surveillance.",
+        "Reinforcement Learning Markov Decision Process? Optimal policy convergence is how I prepare for every contingency.",
+        "CipherVerse zero-knowledge proofs? Wayne Enterprises encryption standards approve.",
+      ],
+      arcade: [
+        "Overclocking the core? Never rush tactical power distribution unless necessary. +35 Bat-Credits granted.",
+        "Discipline outperforms raw luck every single time. Claim your points.",
+      ],
+      research: [
+        "Intelligent Systems, robotics, low-level OS kernels. That's the backbone of the Batmobile autonomous navigation stack.",
+      ],
+      easterEggs: [
+        "BAT-SIGNAL ACTIVATED! The shadows respond with +40 Wayne Tech Points!",
+        "I'm Batman. Here is a contingency cache: +35 Credits.",
+      ],
+    },
+    funFacts: [
+      'Master tactician, detective, and martial artist with no superhuman powers.',
+      'Designed the Batcomputer, Wayne Enterprises tactical armor, and the Batmobile.',
+      'Operates from the Batcave beneath Wayne Manor in Gotham City.',
+    ],
+  },
+  captainamerica: {
+    id: 'captainamerica',
+    name: 'Captain America',
+    subtitle: 'Steve Rogers // Super Soldier / First Avenger',
+    universe: 'Marvel Avengers / S.H.I.E.L.D.',
+    themeColor: '#2563eb',
+    accentBg: 'rgba(37, 99, 235, 0.15)',
+    badge: 'FIRST AVENGER',
+    image: '/characters/captainamerica.jpg',
+    dialogues: {
+      welcome: [
+        "I can do this all day. Welcome to Chahat Sharma's engineering laboratory!",
+        "Steve Rogers here. Technology is only as good as the character of the person behind it. Chahat's dedication is evident.",
+        "Avengers, assemble! Let's explore these machine learning systems together.",
+      ],
+      idle: [
+        "The price of freedom is high, but the reward of mastering your craft is worth every late-night coding session.",
+        "Keep your shield up and your commit history clean.",
+        "Checking the perimeter. IIIT Sri City looks secure and full of sharp minds.",
+      ],
+      projects: [
+        "That Agricultural Rover serves everyday farmers. That's what real strength is for: protecting and helping people.",
+        "9x6 Reinforcement Learning Grid World? Reminds me of training courses at Camp Lehigh—adapt and find the path forward.",
+        "MandiMitra fair pricing? Standing up for the little guy. That's what I fought for.",
+      ],
+      arcade: [
+        "Keep pushing! One click at a time! Here's an Avengers morale boost: +35 PTS!",
+        "Focus on the objective. Great job on the core overclock!",
+      ],
+      research: [
+        "Robotics and vision systems—the future S.H.I.E.L.D. needs honest engineers building.",
+      ],
+      easterEggs: [
+        "VIBRANIUM SHIELD RICOCHET! +40 Super-Soldier Points unlocked!",
+        "I understood that reference! Bonus points granted!",
+      ],
+    },
+    funFacts: [
+      'Enhanced to the peak of human perfection by the Super-Soldier Serum.',
+      'Wields a virtually indestructible circular Vibranium-steel alloy shield.',
+      'Served as the moral leader and field commander of the Avengers.',
+    ],
+  },
+  wonderwoman: {
+    id: 'wonderwoman',
+    name: 'Wonder Woman',
+    subtitle: 'Diana Prince // Princess of Themyscira / Justice League',
+    universe: 'DC Comics / Themyscira',
+    themeColor: '#e11d48',
+    accentBg: 'rgba(225, 29, 72, 0.15)',
+    badge: 'AMAZONIAN PRINCESS',
+    image: '/characters/wonderwoman.jpg',
+    dialogues: {
+      welcome: [
+        "By the gods! Welcome to this sanctuary of intelligence and innovation.",
+        "I am Diana of Themyscira. I fight for truth, wisdom, and justice. Let us inspect Chahat's noble creations.",
+        "Strength without wisdom is nothing. Here, intelligence is engineered with purpose.",
+      ],
+      idle: [
+        "The Lasso of Truth reveals honesty in your algorithms and clarity in your code.",
+        "An Amazon trains every day of her life; an engineer learns with every prototype.",
+        "Stand tall. Your curiosity is your greatest armor.",
+      ],
+      projects: [
+        "An Agricultural Rover protecting crops—nurturing the earth with technology is a heroic endeavor.",
+        "CipherVerse cryptographic verification—truth and integrity preserved without deception.",
+        "Reinforcement Learning agents learning from their mistakes—true growth comes from trial and endurance.",
+      ],
+      arcade: [
+        "Bracelets of Submission clash! Channeling Amazonian divine spark: +35 Credits for you!",
+        "Victory belongs to those who persevere.",
+      ],
+      research: [
+        "Computer Vision and Intelligent Systems: granting machines the gift of discernment and sight.",
+      ],
+      easterEggs: [
+        "LASSO OF TRUTH RESONANCE! Reveal the truth and claim +40 Amazonian Points!",
+        "May the goddess Athena guide your journey! Bonus credits granted!",
+      ],
+    },
+    funFacts: [
+      'Immortal Amazon warrior blessed with god-like strength and speed.',
+      'Wields the golden Lasso of Truth, indestructible Bracelets of Submission, and royal Tiara.',
+      'Founding member of the Justice League alongside Batman and Superman.',
     ],
   },
 };

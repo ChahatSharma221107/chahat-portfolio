@@ -9,13 +9,13 @@ import {
   Anchor,
   Repeat,
 } from 'lucide-react';
-import { CharacterSVG, CharacterAction } from './CharacterSVGs';
+import { RealCharacterAvatar, CharacterAction } from './RealCharacterAvatar';
 import { charactersData } from '../../data/characters';
 import { useGame } from '../../context/GameContext';
 import { sound } from '../../utils/sound';
 import confetti from 'canvas-confetti';
 
-type CharacterKey = 'doraemon' | 'shinchan' | 'ironman' | 'spiderman';
+type CharacterKey = 'doraemon' | 'shinchan' | 'ironman' | 'spiderman' | 'batman' | 'captainamerica' | 'wonderwoman';
 
 interface FloatingPoints {
   id: number;
@@ -37,7 +37,7 @@ export const MultiverseCompanion: React.FC = () => {
   const [giftCooldown, setGiftCooldown] = useState(false);
   const [floatingPoints, setFloatingPoints] = useState<FloatingPoints[]>([]);
 
-  const character = charactersData[activeCharId];
+  const character = charactersData[activeCharId] || charactersData['doraemon'];
 
   // Sound FX tag helper per character
   const getSfxTagForChar = (id: CharacterKey) => {
@@ -50,6 +50,12 @@ export const MultiverseCompanion: React.FC = () => {
         return '*REPULSOR JET HUM*';
       case 'spiderman':
         return '*THWIP! WEB-SLING*';
+      case 'batman':
+        return '*I AM THE NIGHT*';
+      case 'captainamerica':
+        return '*SHIELD RICOCHET*';
+      case 'wonderwoman':
+        return '*LASSO OF TRUTH*';
     }
   };
 
@@ -70,12 +76,12 @@ export const MultiverseCompanion: React.FC = () => {
 
     if (activeCharId === 'shinchan') {
       setAction('walking');
-    } else if (activeCharId === 'doraemon') {
-      setAction('flying');
-    } else if (activeCharId === 'ironman') {
+    } else if (activeCharId === 'doraemon' || activeCharId === 'ironman') {
       setAction('flying');
     } else if (activeCharId === 'spiderman') {
       setAction('swinging');
+    } else {
+      setAction('idle');
     }
   }, [activeCharId, character, getRandomLine]);
 
@@ -83,7 +89,7 @@ export const MultiverseCompanion: React.FC = () => {
   useEffect(() => {
     const handleRemoteSwitch = (e: Event) => {
       const customEvent = e as CustomEvent<{ charId: CharacterKey; action?: CharacterAction }>;
-      if (customEvent.detail?.charId) {
+      if (customEvent.detail?.charId && charactersData[customEvent.detail.charId]) {
         setActiveCharId(customEvent.detail.charId);
         setMode('roam');
         setIsBubbleOpen(true);
@@ -116,7 +122,7 @@ export const MultiverseCompanion: React.FC = () => {
         setCurrentLine(getRandomLine(character.dialogues.research));
         setIsBubbleOpen(true);
       } else if (contactEl && scrollPos >= contactEl.offsetTop && scrollPos < contactEl.offsetTop + contactEl.offsetHeight) {
-        setCurrentLine("Want to team up with Chahat? Send a transmission through the contact console!");
+        setCurrentLine("Want to collaborate with Chahat? Transmit a message via the terminal below!");
         setIsBubbleOpen(true);
       }
     };
@@ -145,7 +151,7 @@ export const MultiverseCompanion: React.FC = () => {
     const celebratoryQuotes = [
       ...character.dialogues.easterEggs,
       ...character.dialogues.idle,
-      `Awesome interaction! +25 Neural Points earned!`,
+      `Super interaction! +25 Neural Points awarded!`,
     ];
     setCurrentLine(getRandomLine(celebratoryQuotes));
     setSfxTag(`*SUPER ACTION +25!*`);
@@ -174,7 +180,8 @@ export const MultiverseCompanion: React.FC = () => {
       setIsPulsing(false);
       if (activeCharId === 'shinchan') setAction(mode === 'roam' ? 'walking' : 'dancing');
       else if (activeCharId === 'spiderman') setAction('swinging');
-      else setAction('flying');
+      else if (activeCharId === 'doraemon' || activeCharId === 'ironman') setAction('flying');
+      else setAction('idle');
     }, 1200);
   };
 
@@ -190,7 +197,7 @@ export const MultiverseCompanion: React.FC = () => {
 
     const trickQuotes = [
       ...character.dialogues.easterEggs,
-      `Signature superpower maneuver executed!`,
+      `Superpower combat maneuver executed!`,
     ];
     setCurrentLine(getRandomLine(trickQuotes));
     setSfxTag(`*SUPER TRICK!*`);
@@ -207,7 +214,8 @@ export const MultiverseCompanion: React.FC = () => {
     setTimeout(() => {
       if (activeCharId === 'shinchan') setAction(mode === 'roam' ? 'walking' : 'dancing');
       else if (activeCharId === 'spiderman') setAction('swinging');
-      else setAction('flying');
+      else if (activeCharId === 'doraemon' || activeCharId === 'ironman') setAction('flying');
+      else setAction('idle');
     }, 1500);
   };
 
@@ -279,8 +287,24 @@ export const MultiverseCompanion: React.FC = () => {
         return 'animate-roam-ironman';
       case 'spiderman':
         return 'animate-roam-spiderman';
+      case 'batman':
+        return 'animate-roam-batman';
+      case 'captainamerica':
+        return 'animate-roam-captainamerica';
+      case 'wonderwoman':
+        return 'animate-roam-wonderwoman';
     }
   };
+
+  const characterList: { id: CharacterKey; label: string; icon: string }[] = [
+    { id: 'doraemon', label: 'Doraemon', icon: '🐱' },
+    { id: 'shinchan', label: 'Shinchan', icon: '👦' },
+    { id: 'ironman', label: 'Iron Man', icon: '🦾' },
+    { id: 'spiderman', label: 'Spider-Man', icon: '🕷️' },
+    { id: 'batman', label: 'Batman', icon: '🦇' },
+    { id: 'captainamerica', label: 'Captain America', icon: '🛡️' },
+    { id: 'wonderwoman', label: 'Wonder Woman', icon: '⚔️' },
+  ];
 
   return (
     <>
@@ -295,15 +319,10 @@ export const MultiverseCompanion: React.FC = () => {
         </div>
       ))}
 
-      {/* Spider-Man Web Rope (when roaming) */}
-      {mode === 'roam' && activeCharId === 'spiderman' && (
-        <div className="fixed top-0 right-1/4 w-0.5 h-48 bg-slate-200/60 pointer-events-none z-30 animate-pulse" />
-      )}
-
-      {/* Main Companion Dock (Anchored at Bottom-Right with Zero-Lag Compositor Roaming) */}
+      {/* Main Companion Dock (Anchored with Zero-Lag Compositor Roaming & Realistic High-Res Portals) */}
       <div className="fixed bottom-5 right-5 z-40 select-none font-mono">
-        <div className="flex flex-col items-end max-w-[320px] sm:max-w-[360px]">
-          {/* Dynamic Comic Speech Bubble (Crisp, Stable, Zero Vibrations) */}
+        <div className="flex flex-col items-end max-w-[320px] sm:max-w-[380px]">
+          {/* Dynamic Comic Speech Bubble (Crisp, Stable, High-Fidelity) */}
           {isBubbleOpen && (
             <div
               className="relative mb-3 p-4 rounded-2xl bg-dark-900/95 dark:bg-dark-900/95 light:bg-white border-2 shadow-2xl backdrop-blur-xl transition-all text-slate-100 dark:text-slate-100 light:text-slate-900"
@@ -370,18 +389,16 @@ export const MultiverseCompanion: React.FC = () => {
             </div>
           )}
 
-          {/* Active Character Visual Body */}
-          {/* If mode is 'roam', apply GPU-accelerated Compositor animation class without JS lag */}
+          {/* Realistic High-Resolution Hologram Avatar Body */}
           <div
             onClick={handleAvatarClick}
             className={`relative cursor-pointer group mb-2 select-none ${getRoamClass()}`}
             title={`Click ${character.name} to interact & earn +25 Points!`}
           >
-            {/* Crisp Avatar Container with Hover Glow */}
             <div className={`relative ${mode === 'docked' ? 'animate-float-slow' : ''} group-hover:scale-110 transition-transform`}>
-              <CharacterSVG
+              <RealCharacterAvatar
                 id={activeCharId}
-                className="w-20 h-24 sm:w-24 sm:h-28 drop-shadow-[0_6px_16px_rgba(0,0,0,0.35)]"
+                className="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_8px_20px_rgba(0,0,0,0.5)]"
                 isPulsing={isPulsing}
                 action={action}
               />
@@ -397,60 +414,31 @@ export const MultiverseCompanion: React.FC = () => {
           {/* ============================================================== */}
           {/* COMPACT COMPANION CONTROL DOCK */}
           {/* ============================================================== */}
-          <div className="flex items-center gap-2 p-2 rounded-2xl bg-dark-900/95 dark:bg-dark-900/95 light:bg-white/95 border border-slate-700/80 dark:border-slate-700/80 light:border-slate-300 shadow-2xl backdrop-blur-xl">
-            {/* Character Selector Pills */}
-            <div className="flex items-center gap-1 pr-2 border-r border-slate-800 dark:border-slate-800 light:border-slate-200">
-              <button
-                onClick={() => switchCharacter('doraemon')}
-                className={`p-1.5 rounded-xl transition-all cursor-pointer ${
-                  activeCharId === 'doraemon'
-                    ? 'bg-cyan-500/20 border border-cyan-400 shadow-glow-cyan scale-110 text-cyan-300'
-                    : 'hover:bg-slate-800/60 opacity-60 hover:opacity-100'
-                }`}
-                title="Doraemon (22nd Century Cat Robot - Take-Copter)"
-              >
-                <span className="text-base">🐱</span>
-              </button>
-
-              <button
-                onClick={() => switchCharacter('shinchan')}
-                className={`p-1.5 rounded-xl transition-all cursor-pointer ${
-                  activeCharId === 'shinchan'
-                    ? 'bg-amber-500/20 border border-amber-400 shadow-sm scale-110 text-amber-300'
-                    : 'hover:bg-slate-800/60 opacity-60 hover:opacity-100'
-                }`}
-                title="Shinchan (Kasukabe Hero - Waddle Walk & Butt Dance)"
-              >
-                <span className="text-base">👦</span>
-              </button>
-
-              <button
-                onClick={() => switchCharacter('ironman')}
-                className={`p-1.5 rounded-xl transition-all cursor-pointer ${
-                  activeCharId === 'ironman'
-                    ? 'bg-red-500/20 border border-red-400 shadow-sm scale-110 text-red-300'
-                    : 'hover:bg-slate-800/60 opacity-60 hover:opacity-100'
-                }`}
-                title="Iron Man (Tony Stark - Supersonic Thruster Flight)"
-              >
-                <span className="text-base">🦾</span>
-              </button>
-
-              <button
-                onClick={() => switchCharacter('spiderman')}
-                className={`p-1.5 rounded-xl transition-all cursor-pointer ${
-                  activeCharId === 'spiderman'
-                    ? 'bg-blue-500/20 border border-blue-400 shadow-sm scale-110 text-blue-300'
-                    : 'hover:bg-slate-800/60 opacity-60 hover:opacity-100'
-                }`}
-                title="Spider-Man (Peter Parker - Web-Sling Pendulum)"
-              >
-                <span className="text-base">🕷️</span>
-              </button>
+          <div className="flex flex-col sm:flex-row items-center gap-2 p-2 rounded-2xl bg-dark-900/95 dark:bg-dark-900/95 light:bg-white/95 border border-slate-700/80 dark:border-slate-700/80 light:border-slate-300 shadow-2xl backdrop-blur-xl max-w-full overflow-x-auto">
+            {/* 7 Realistic Character Selector Pills */}
+            <div className="flex items-center gap-1 pr-1 sm:pr-2 border-b sm:border-b-0 sm:border-r border-slate-800 dark:border-slate-800 light:border-slate-200 pb-1 sm:pb-0 overflow-x-auto">
+              {characterList.map((c) => (
+                <button
+                  key={c.id}
+                  onClick={() => switchCharacter(c.id)}
+                  className={`p-1.5 rounded-xl transition-all cursor-pointer relative shrink-0 ${
+                    activeCharId === c.id
+                      ? 'scale-110 shadow-glow-cyan border'
+                      : 'hover:bg-slate-800/60 opacity-60 hover:opacity-100'
+                  }`}
+                  style={{
+                    backgroundColor: activeCharId === c.id ? `${charactersData[c.id].accentBg}` : 'transparent',
+                    borderColor: activeCharId === c.id ? `${charactersData[c.id].themeColor}` : 'transparent',
+                  }}
+                  title={c.label}
+                >
+                  <span className="text-sm">{c.icon}</span>
+                </button>
+              ))}
             </div>
 
             {/* Quick Actions */}
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 shrink-0">
               {/* Roam vs Docked Mode Toggle */}
               <button
                 onClick={() => {
@@ -458,30 +446,30 @@ export const MultiverseCompanion: React.FC = () => {
                   setMode((prev) => (prev === 'roam' ? 'docked' : 'roam'));
                   setIsBubbleOpen(true);
                 }}
-                className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-1 px-2 py-1.5 rounded-xl text-[10px] font-bold transition-all cursor-pointer ${
                   mode === 'roam'
                     ? 'bg-cyan-500 text-dark-950 shadow-glow-cyan'
                     : 'bg-dark-950 border border-slate-700 text-slate-300 hover:text-white'
                 }`}
                 title={mode === 'roam' ? 'Dock Companion to Corner' : 'Launch Screen Patrol'}
               >
-                {mode === 'roam' ? <Navigation className="w-3.5 h-3.5 animate-spin" /> : <Anchor className="w-3.5 h-3.5" />}
-                <span className="hidden sm:inline">{mode === 'roam' ? 'ROAMING' : 'DOCKED'}</span>
+                {mode === 'roam' ? <Navigation className="w-3 h-3 animate-spin" /> : <Anchor className="w-3 h-3" />}
+                <span>{mode === 'roam' ? 'ROAMING' : 'DOCKED'}</span>
               </button>
 
               {/* Secret Gift Button */}
               <button
                 onClick={handleClaimGift}
                 disabled={giftCooldown}
-                className={`flex items-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-bold transition-all ${
+                className={`flex items-center gap-1 px-2 py-1.5 rounded-xl text-[10px] font-bold transition-all ${
                   giftCooldown
                     ? 'bg-slate-800 text-slate-500'
                     : 'bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 cursor-pointer'
                 }`}
                 title="Claim Hero Secret Gift"
               >
-                <Gift className="w-3.5 h-3.5 text-amber-400" />
-                <span className="hidden md:inline">{giftCooldown ? 'RECHARGING' : '+35'}</span>
+                <Gift className="w-3 h-3 text-amber-400" />
+                <span>{giftCooldown ? 'RECHARGE' : '+35'}</span>
               </button>
 
               {/* Sound Toggle */}

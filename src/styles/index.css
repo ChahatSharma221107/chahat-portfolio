@@ -338,6 +338,75 @@ html.light ::-webkit-scrollbar-thumb {
   will-change: transform;
 }
 
+@keyframes roamBatman {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  30% {
+    transform: translate3d(-40vw, -100px, 0);
+  }
+  50% {
+    transform: translate3d(-70vw, -20px, 0) scaleX(-1);
+  }
+  80% {
+    transform: translate3d(-35vw, -90px, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-roam-batman {
+  animation: roamBatman 15s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes roamCaptainAmerica {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  40% {
+    transform: translate3d(-65vw, -40px, 0);
+  }
+  50% {
+    transform: translate3d(-65vw, -40px, 0) scaleX(-1);
+  }
+  90% {
+    transform: translate3d(0, 0, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-roam-captainamerica {
+  animation: roamCaptainAmerica 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes roamWonderWoman {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-30vw, -70px, 0);
+  }
+  50% {
+    transform: translate3d(-68vw, -10px, 0) scaleX(-1);
+  }
+  75% {
+    transform: translate3d(-30vw, -80px, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-roam-wonderwoman {
+  animation: roamWonderWoman 14s ease-in-out infinite;
+  will-change: transform;
+}
+
 /* Tech Grid Overlays */
 html.dark .tech-grid-bg {
   background-image: linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),

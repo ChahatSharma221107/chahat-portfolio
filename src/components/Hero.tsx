@@ -142,16 +142,19 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   SUMMON COMPANION:
                 </span>
                 {[
-                  { id: 'doraemon', label: '🐱 Doraemon', color: '#00f2fe' },
-                  { id: 'shinchan', label: '👦 Shinchan', color: '#f59e0b' },
-                  { id: 'ironman', label: '🦾 Iron Man', color: '#ef4444' },
-                  { id: 'spiderman', label: '🕷️ Spider-Man', color: '#3b82f6' },
+                  { id: 'doraemon', label: '🐱 Doraemon' },
+                  { id: 'shinchan', label: '👦 Shinchan' },
+                  { id: 'ironman', label: '🦾 Iron Man' },
+                  { id: 'spiderman', label: '🕷️ Spider-Man' },
+                  { id: 'batman', label: '🦇 Batman' },
+                  { id: 'captainamerica', label: '🛡️ Cap' },
+                  { id: 'wonderwoman', label: '⚔️ Diana' },
                 ].map((item) => (
                   <button
                     key={item.id}
                     onClick={() => {
                       sound.playClick();
-                      sound.playCharacterVoice(item.id as 'shinchan' | 'doraemon' | 'ironman' | 'spiderman');
+                      sound.playCharacterVoice(item.id as 'shinchan' | 'doraemon' | 'ironman' | 'spiderman' | 'batman' | 'captainamerica' | 'wonderwoman');
                       window.dispatchEvent(
                         new CustomEvent('summon-multiverse-hero', {
                           detail: {

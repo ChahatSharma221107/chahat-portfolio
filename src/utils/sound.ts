@@ -89,7 +89,7 @@ class SoundFX {
     }
   }
 
-  public playCharacterVoice(id: 'shinchan' | 'doraemon' | 'ironman' | 'spiderman') {
+  public playCharacterVoice(id: 'shinchan' | 'doraemon' | 'ironman' | 'spiderman' | 'batman' | 'captainamerica' | 'wonderwoman') {
     if (!this.enabled) return;
     this.initCtx();
     if (!this.ctx) return;
@@ -151,6 +151,47 @@ class SoundFX {
         gain.connect(this.ctx.destination);
         osc.start(now);
         osc.stop(now + 0.06);
+      } else if (id === 'batman') {
+        // Dark resonant tactical Batcomputer tone
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(90, now);
+        osc.frequency.exponentialRampToValueAtTime(320, now + 0.12);
+        gain.gain.setValueAtTime(0.03, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      } else if (id === 'captainamerica') {
+        // Metallic vibranium shield clash ping
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1760, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.16);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      } else if (id === 'wonderwoman') {
+        // Amazonian bracelet clash sparkle
+        [1046, 1318].forEach((freq) => {
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.03, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        });
       }
     } catch {
       // Audio context might be restricted
