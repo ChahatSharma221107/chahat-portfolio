@@ -23,6 +23,7 @@ import { ResumeModal } from './components/ResumeModal';
 import { CustomCursor } from './components/CustomCursor';
 import { ScrollProgress } from './components/ScrollProgress';
 import { InsufficientCreditsModal } from './components/InsufficientCreditsModal';
+import { MultiverseCompanion } from './components/characters/MultiverseCompanion';
 
 export const AppContent: React.FC = () => {
   const [showIntro, setShowIntro] = useState(true);
@@ -45,6 +46,9 @@ export const AppContent: React.FC = () => {
 
       {/* Dynamic Interactive Cursor Trail & Collectable Sparks */}
       <CustomCursor />
+
+      {/* Dynamic Moving & Talking Multiverse Companion (Shinchan, Doraemon, Iron Man, Spider-Man) */}
+      <MultiverseCompanion />
 
       {/* Top Scroll Progress Indicator */}
       <ScrollProgress />

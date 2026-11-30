@@ -10,9 +10,12 @@ import {
   ShieldCheck,
   CheckCircle2,
   Gift,
+  MessageSquare,
 } from 'lucide-react';
 import { useGame } from '../context/GameContext';
 import { projects } from '../data/projects';
+import { charactersData } from '../data/characters';
+import { CharacterSVG } from './characters/CharacterSVGs';
 import { sound } from '../utils/sound';
 import confetti from 'canvas-confetti';
 
@@ -39,6 +42,7 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
   const [cheatInput, setCheatInput] = useState('');
   const [cheatFeedback, setCheatFeedback] = useState<string | null>(null);
   const [corePulsing, setCorePulsing] = useState(false);
+  const [heroChatQuote, setHeroChatQuote] = useState<{ name: string; quote: string } | null>(null);
 
   const handleCoreClick = (e: React.MouseEvent<HTMLDivElement>) => {
     sound.playClick();
@@ -58,6 +62,26 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
       addPoints(150);
       setCheatFeedback('✓ DECRYPTED ROLL S20250010044: +150 NEURAL CREDITS GRANTED!');
       confetti({ particleCount: 60, spread: 60 });
+    } else if (clean === 'DORAEMON' || clean === 'DORAYAKI' || clean === 'POCKET') {
+      sound.playSuccess();
+      addPoints(120);
+      setCheatFeedback('✓ 22ND CENTURY POCKET OPENED: +120 FUTURE TECH CREDITS!');
+      confetti({ particleCount: 70, spread: 60 });
+    } else if (clean === 'SHINCHAN' || clean === 'CHOCOBI' || clean === 'ACTIONMASK') {
+      sound.playSuccess();
+      addPoints(120);
+      setCheatFeedback('✓ ACTION BEAM ACTIVATED: +120 CHOCOBI POINTS!');
+      confetti({ particleCount: 70, spread: 60 });
+    } else if (clean === 'IRONMAN' || clean === 'JARVIS' || clean === 'STARK') {
+      sound.playSuccess();
+      addPoints(120);
+      setCheatFeedback('✓ STARK INDUSTRIES ARCHIVE ACCESSED: +120 ARC REACTOR CREDITS!');
+      confetti({ particleCount: 70, spread: 60 });
+    } else if (clean === 'SPIDERMAN' || clean === 'PETER' || clean === 'THWIP') {
+      sound.playSuccess();
+      addPoints(120);
+      setCheatFeedback('✓ SPIDER-SENSE TINGLING: +120 WEB SLINGER POINTS!');
+      confetti({ particleCount: 70, spread: 60 });
     } else if (clean === 'OVERCLOCK') {
       sound.playSuccess();
       addPoints(100);
@@ -73,11 +97,27 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
       confetti({ particleCount: 90, spread: 80 });
     } else {
       sound.playClick();
-      setCheatFeedback('✗ INVALID ACCESS HASH. Try "CHAHAT2029" or "OVERCLOCK"');
+      setCheatFeedback('✗ INVALID CODE. Try "DORAEMON", "SHINCHAN", "IRONMAN", "SPIDERMAN", or "CHAHAT2029"');
     }
 
     setCheatInput('');
     setTimeout(() => setCheatFeedback(null), 4500);
+  };
+
+  const handleHeroLoungeInteract = (id: 'shinchan' | 'doraemon' | 'ironman' | 'spiderman', e: React.MouseEvent) => {
+    sound.playSuccess();
+    const hero = charactersData[id];
+    const quotes = [...hero.dialogues.welcome, ...hero.dialogues.idle, ...hero.dialogues.easterEggs];
+    const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+    setHeroChatQuote({ name: hero.name, quote: randomQuote });
+
+    addPoints(25, e.clientX, e.clientY, `[${hero.name.toUpperCase()} LOUNGE +25]`);
+
+    confetti({
+      particleCount: 40,
+      spread: 50,
+      origin: { y: 0.7 },
+    });
   };
 
   return (
@@ -199,12 +239,10 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
                 corePulsing ? 'scale-90 brightness-150' : 'hover:scale-105'
               }`}
             >
-              {/* Outer Pulsing Rings */}
               <div className="absolute inset-0 rounded-full border-2 border-cyan-400/40 animate-ping opacity-30 pointer-events-none" />
               <div className="absolute inset-2 rounded-full border border-violet-500/50 animate-spin opacity-50 pointer-events-none" />
               <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-600 opacity-80 blur-md group-hover:opacity-100 transition-opacity" />
 
-              {/* Central Metallic Core */}
               <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-dark-950 border-2 border-cyan-300 flex flex-col items-center justify-center text-white shadow-glow-cyan">
                 <Zap className="w-8 h-8 text-cyan-300 animate-pulse mb-1" />
                 <span className="font-mono text-xs font-extrabold text-cyan-200">
@@ -233,10 +271,9 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
                 Easter Egg Decryption Station
               </h3>
               <p className="text-xs text-slate-400 font-sans leading-relaxed mb-4">
-                Enter campus and system clearance codes to instantly credit neural points to your interface. Hint: Try your roll number hash or university tags!
+                Enter campus clearance codes or hero names to instantly credit neural points to your interface.
               </p>
 
-              {/* Terminal Form */}
               <form onSubmit={handleCheatSubmit} className="space-y-3">
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none font-mono text-cyan-400 text-xs">
@@ -246,7 +283,7 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
                     type="text"
                     value={cheatInput}
                     onChange={(e) => setCheatInput(e.target.value)}
-                    placeholder="Enter code (e.g. CHAHAT2029, OVERCLOCK)..."
+                    placeholder="Codes: DORAEMON, SHINCHAN, IRONMAN, SPIDERMAN..."
                     className="w-full pl-36 pr-4 py-2.5 rounded-xl bg-dark-950 dark:bg-dark-950 light:bg-slate-100 border border-slate-800 dark:border-slate-800 light:border-slate-300 text-white dark:text-white light:text-slate-900 font-mono text-xs focus:outline-none focus:border-cyan-400 transition-colors uppercase"
                   />
                 </div>
@@ -259,7 +296,6 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
                 </button>
               </form>
 
-              {/* Feedback Note */}
               {cheatFeedback && (
                 <div className="mt-3 p-3 rounded-lg bg-dark-950 border border-cyan-500/40 text-cyan-300 font-mono text-xs animate-pulse">
                   {cheatFeedback}
@@ -271,6 +307,84 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
               <span>KNOWN ALIASES: S20250010044</span>
               <span className="text-cyan-400">CLASS OF 2029</span>
             </div>
+          </div>
+        </div>
+
+        {/* MULTIVERSE HERO SQUAD // INTERACTIVE HOLOGRAM LOUNGE */}
+        <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-dark-900/90 dark:bg-dark-900/90 light:bg-white border-2 border-violet-500/30 dark:border-violet-500/30 light:border-slate-200 shadow-2xl relative overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-800 dark:border-slate-800 light:border-slate-200">
+            <div>
+              <div className="font-mono text-xs text-violet-400 font-bold uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                <Sparkles className="w-4 h-4 text-violet-400" />
+                INTERACTIVE COMPANION STATION
+              </div>
+              <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white dark:text-white light:text-slate-900">
+                Multiverse Hero Lounge
+              </h3>
+            </div>
+            <p className="text-xs font-mono text-slate-400">
+              Click any character to chat, get tips, and collect +25 bonus points!
+            </p>
+          </div>
+
+          {/* Hero Live Speech Display */}
+          {heroChatQuote && (
+            <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-violet-950/40 to-cyan-950/40 border border-violet-500/40 flex items-start gap-3 animate-pulse">
+              <MessageSquare className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
+              <div>
+                <span className="font-mono text-xs font-bold text-cyan-300 uppercase">
+                  {heroChatQuote.name} says:
+                </span>
+                <p className="text-sm font-sans font-medium text-slate-100 dark:text-slate-100 light:text-slate-900 mt-0.5">
+                  &ldquo;{heroChatQuote.quote}&rdquo;
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* 4 Interactive Hero Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {(['doraemon', 'shinchan', 'ironman', 'spiderman'] as const).map((charKey) => {
+              const char = charactersData[charKey];
+              return (
+                <div
+                  key={charKey}
+                  className="p-5 rounded-2xl bg-dark-950/70 dark:bg-dark-950/70 light:bg-slate-50 border border-slate-800 dark:border-slate-800 light:border-slate-200 hover:border-cyan-400 transition-all duration-300 flex flex-col items-center text-center group shadow-md hover:-translate-y-1"
+                >
+                  {/* Animated Avatar */}
+                  <div className="w-24 h-24 mb-3 flex items-center justify-center animate-float-slow">
+                    <CharacterSVG id={charKey} className="w-20 h-24 group-hover:scale-110 transition-transform" />
+                  </div>
+
+                  <span
+                    className="text-[10px] font-mono font-extrabold tracking-wider px-2 py-0.5 rounded-full mb-1"
+                    style={{ backgroundColor: char.accentBg, color: char.themeColor }}
+                  >
+                    {char.badge}
+                  </span>
+
+                  <h4 className="font-heading font-extrabold text-base text-white dark:text-white light:text-slate-900">
+                    {char.name}
+                  </h4>
+                  <p className="text-[11px] font-mono text-slate-400 line-clamp-1 mb-3">
+                    {char.universe}
+                  </p>
+
+                  <button
+                    onClick={(e) => handleHeroLoungeInteract(charKey, e)}
+                    className="w-full mt-auto py-2 px-3 rounded-xl font-mono text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
+                    style={{
+                      backgroundColor: char.accentBg,
+                      color: char.themeColor,
+                      border: `1px solid ${char.themeColor}50`,
+                    }}
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" />
+                    <span>CHAT & BOOST (+25)</span>
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
 
