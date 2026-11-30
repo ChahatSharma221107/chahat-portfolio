@@ -8,14 +8,14 @@ import {
   Navigation,
   Anchor,
   Repeat,
+  Radio,
 } from 'lucide-react';
 import { RealCharacterAvatar, CharacterAction } from './RealCharacterAvatar';
 import { charactersData } from '../../data/characters';
 import { useGame } from '../../context/GameContext';
 import { sound } from '../../utils/sound';
+import { characterSpeech, CharacterKey } from '../../utils/characterSpeech';
 import confetti from 'canvas-confetti';
-
-type CharacterKey = 'doraemon' | 'shinchan' | 'ironman' | 'spiderman' | 'batman' | 'captainamerica' | 'wonderwoman';
 
 interface FloatingPoints {
   id: number;
@@ -33,11 +33,28 @@ export const MultiverseCompanion: React.FC = () => {
   const [sfxTag, setSfxTag] = useState<string>('*SWOOSH*');
   const [isBubbleOpen, setIsBubbleOpen] = useState(true);
   const [soundEnabled, setSoundEnabled] = useState(sound.enabled);
+  const [isSpeaking, setIsSpeaking] = useState(false);
   const [isPulsing, setIsPulsing] = useState(false);
   const [giftCooldown, setGiftCooldown] = useState(false);
   const [floatingPoints, setFloatingPoints] = useState<FloatingPoints[]>([]);
 
   const character = charactersData[activeCharId] || charactersData['doraemon'];
+
+  // Subscribe to character speaking state for animated vocal waves
+  useEffect(() => {
+    return characterSpeech.subscribeSpeakingState(setIsSpeaking);
+  }, []);
+
+  // Helper to trigger voice speech
+  const speakLine = useCallback((charId: CharacterKey, line: string, force = false) => {
+    if (!line) return;
+    if (force && !sound.enabled) {
+      sound.enabled = true;
+      setSoundEnabled(true);
+    }
+    sound.playCharacterVoice(charId);
+    characterSpeech.speak(charId, line, { forceSpeech: force });
+  }, []);
 
   // Sound FX tag helper per character
   const getSfxTagForChar = (id: CharacterKey) => {
@@ -63,7 +80,7 @@ export const MultiverseCompanion: React.FC = () => {
     return lines[Math.floor(Math.random() * lines.length)];
   }, []);
 
-  // Update initial line & sound when switching character
+  // Update initial line & voice when switching character
   useEffect(() => {
     const greeting = getRandomLine(character.dialogues.welcome);
     setCurrentLine(greeting);
@@ -71,7 +88,7 @@ export const MultiverseCompanion: React.FC = () => {
     setIsBubbleOpen(true);
 
     if (sound.enabled) {
-      sound.playCharacterVoice(activeCharId);
+      speakLine(activeCharId, greeting);
     }
 
     if (activeCharId === 'shinchan') {
@@ -83,7 +100,7 @@ export const MultiverseCompanion: React.FC = () => {
     } else {
       setAction('idle');
     }
-  }, [activeCharId, character, getRandomLine]);
+  }, [activeCharId, character, getRandomLine, speakLine]);
 
   // Global listener: allow other components (Hero, Arcade Lounge) to summon a character
   useEffect(() => {
@@ -112,38 +129,40 @@ export const MultiverseCompanion: React.FC = () => {
       const researchEl = document.getElementById('research');
       const contactEl = document.getElementById('contact');
 
+      let newLine = '';
       if (arcadeEl && scrollPos >= arcadeEl.offsetTop && scrollPos < arcadeEl.offsetTop + arcadeEl.offsetHeight) {
-        setCurrentLine(getRandomLine(character.dialogues.arcade));
-        setIsBubbleOpen(true);
+        newLine = getRandomLine(character.dialogues.arcade);
       } else if (projectsEl && scrollPos >= projectsEl.offsetTop && scrollPos < projectsEl.offsetTop + projectsEl.offsetHeight) {
-        setCurrentLine(getRandomLine(character.dialogues.projects));
-        setIsBubbleOpen(true);
+        newLine = getRandomLine(character.dialogues.projects);
       } else if (researchEl && scrollPos >= researchEl.offsetTop && scrollPos < researchEl.offsetTop + researchEl.offsetHeight) {
-        setCurrentLine(getRandomLine(character.dialogues.research));
-        setIsBubbleOpen(true);
+        newLine = getRandomLine(character.dialogues.research);
       } else if (contactEl && scrollPos >= contactEl.offsetTop && scrollPos < contactEl.offsetTop + contactEl.offsetHeight) {
-        setCurrentLine("Want to collaborate with Chahat? Transmit a message via the terminal below!");
+        newLine = "Want to collaborate with Chahat? Transmit a message via the terminal below!";
+      }
+
+      if (newLine && newLine !== currentLine) {
+        setCurrentLine(newLine);
         setIsBubbleOpen(true);
+        if (sound.enabled) {
+          speakLine(activeCharId, newLine);
+        }
       }
     };
 
     let timeout: NodeJS.Timeout;
     const throttledScroll = () => {
       clearTimeout(timeout);
-      timeout = setTimeout(handleScroll, 300);
+      timeout = setTimeout(handleScroll, 400);
     };
 
     window.addEventListener('scroll', throttledScroll);
     return () => window.removeEventListener('scroll', throttledScroll);
-  }, [character, getRandomLine]);
+  }, [activeCharId, character, currentLine, getRandomLine, speakLine]);
 
   // Click on avatar to trigger trick, voice, points
   const handleAvatarClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     sound.playClick();
-    if (sound.enabled) {
-      sound.playCharacterVoice(activeCharId);
-    }
 
     setIsPulsing(true);
     setAction('trick');
@@ -153,9 +172,11 @@ export const MultiverseCompanion: React.FC = () => {
       ...character.dialogues.idle,
       `Super interaction! +25 Neural Points awarded!`,
     ];
-    setCurrentLine(getRandomLine(celebratoryQuotes));
+    const pickedLine = getRandomLine(celebratoryQuotes);
+    setCurrentLine(pickedLine);
     setSfxTag(`*SUPER ACTION +25!*`);
     setIsBubbleOpen(true);
+    speakLine(activeCharId, pickedLine, true);
 
     const newPt: FloatingPoints = {
       id: Date.now(),
@@ -189,9 +210,6 @@ export const MultiverseCompanion: React.FC = () => {
   const handlePerformTrick = (e: React.MouseEvent) => {
     e.stopPropagation();
     sound.playSuccess();
-    if (sound.enabled) {
-      sound.playCharacterVoice(activeCharId);
-    }
 
     setAction('trick');
 
@@ -199,9 +217,11 @@ export const MultiverseCompanion: React.FC = () => {
       ...character.dialogues.easterEggs,
       `Superpower combat maneuver executed!`,
     ];
-    setCurrentLine(getRandomLine(trickQuotes));
+    const pickedLine = getRandomLine(trickQuotes);
+    setCurrentLine(pickedLine);
     setSfxTag(`*SUPER TRICK!*`);
     setIsBubbleOpen(true);
+    speakLine(activeCharId, pickedLine, true);
 
     addPoints(20, e.clientX, e.clientY, `[${character.name.toUpperCase()} TRICK +20]`);
 
@@ -223,9 +243,6 @@ export const MultiverseCompanion: React.FC = () => {
   const handleNextDialogue = (e: React.MouseEvent) => {
     e.stopPropagation();
     sound.playClick();
-    if (sound.enabled) {
-      sound.playCharacterVoice(activeCharId);
-    }
 
     const allLines = [
       ...character.dialogues.welcome,
@@ -233,9 +250,21 @@ export const MultiverseCompanion: React.FC = () => {
       ...character.dialogues.projects,
       ...character.dialogues.research,
     ];
-    setCurrentLine(getRandomLine(allLines));
+    const nextLine = getRandomLine(allLines);
+    setCurrentLine(nextLine);
     setSfxTag(getSfxTagForChar(activeCharId));
     setIsBubbleOpen(true);
+    speakLine(activeCharId, nextLine, true);
+  };
+
+  // Manual Speak / Replay Voice Button
+  const handleToggleSpeak = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (isSpeaking) {
+      characterSpeech.stopSpeaking();
+    } else {
+      speakLine(activeCharId, currentLine, true);
+    }
   };
 
   // Claim Gift Button
@@ -249,6 +278,7 @@ export const MultiverseCompanion: React.FC = () => {
     setCurrentLine(giftLine);
     setSfxTag('*SPECIAL GIFT UNLOCKED!*');
     setIsBubbleOpen(true);
+    speakLine(activeCharId, giftLine, true);
 
     addPoints(35, e.clientX, e.clientY, `[${character.name.toUpperCase()} GIFT +35]`);
 
@@ -264,6 +294,7 @@ export const MultiverseCompanion: React.FC = () => {
   // Switch Character
   const switchCharacter = (id: CharacterKey) => {
     sound.playClick();
+    characterSpeech.stopSpeaking();
     setActiveCharId(id);
     setIsPulsing(true);
     setTimeout(() => setIsPulsing(false), 200);
@@ -273,6 +304,11 @@ export const MultiverseCompanion: React.FC = () => {
   const toggleSound = () => {
     const nextState = sound.toggle();
     setSoundEnabled(nextState);
+    if (nextState) {
+      speakLine(activeCharId, currentLine, true);
+    } else {
+      characterSpeech.stopSpeaking();
+    }
   };
 
   // Get roaming animation class based on active character
@@ -350,11 +386,21 @@ export const MultiverseCompanion: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[9px] font-mono text-cyan-400 font-bold px-1.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/30">
-                    {sfxTag}
-                  </span>
+                  {isSpeaking ? (
+                    <span className="text-[9px] font-mono text-cyan-300 font-bold px-1.5 py-0.5 rounded bg-cyan-950/80 border border-cyan-500/40 flex items-center gap-1 animate-pulse">
+                      <Radio className="w-2.5 h-2.5 text-cyan-400 animate-spin" />
+                      <span>SPEAKING</span>
+                    </span>
+                  ) : (
+                    <span className="text-[9px] font-mono text-cyan-400 font-bold px-1.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/30">
+                      {sfxTag}
+                    </span>
+                  )}
                   <button
-                    onClick={() => setIsBubbleOpen(false)}
+                    onClick={() => {
+                      characterSpeech.stopSpeaking();
+                      setIsBubbleOpen(false);
+                    }}
                     title="Dismiss bubble"
                     className="p-0.5 hover:text-white transition-colors cursor-pointer"
                   >
@@ -369,21 +415,34 @@ export const MultiverseCompanion: React.FC = () => {
               </p>
 
               {/* Action Buttons in Bubble */}
-              <div className="flex items-center justify-between gap-2 mt-3 pt-2 border-t border-slate-800/80 dark:border-slate-800 light:border-slate-200 text-[10px]">
+              <div className="flex items-center justify-between gap-1.5 mt-3 pt-2 border-t border-slate-800/80 dark:border-slate-800 light:border-slate-200 text-[10px]">
+                <button
+                  onClick={handleToggleSpeak}
+                  className={`font-bold flex items-center gap-1 cursor-pointer px-2 py-0.5 rounded-md transition-all ${
+                    isSpeaking
+                      ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 animate-pulse'
+                      : 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/30 shadow-glow-cyan'
+                  }`}
+                  title={isSpeaking ? 'Stop speaking' : 'Hear authentic character voice'}
+                >
+                  {isSpeaking ? <VolumeX className="w-3 h-3 text-rose-400" /> : <Volume2 className="w-3 h-3 text-cyan-400" />}
+                  <span>{isSpeaking ? 'STOP VOICE' : 'SPEAK LINE'}</span>
+                </button>
+
                 <button
                   onClick={handleNextDialogue}
-                  className="text-cyan-400 hover:text-cyan-300 font-bold flex items-center gap-1 cursor-pointer"
+                  className="text-cyan-400 hover:text-cyan-300 font-bold flex items-center gap-1 cursor-pointer px-1.5 py-0.5"
                 >
                   <Repeat className="w-3 h-3" />
-                  <span>NEXT LINE</span>
+                  <span>NEXT</span>
                 </button>
 
                 <button
                   onClick={handlePerformTrick}
-                  className="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1 cursor-pointer"
+                  className="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1 cursor-pointer px-1.5 py-0.5"
                 >
                   <Sparkles className="w-3 h-3" />
-                  <span>DO TRICK</span>
+                  <span>TRICK</span>
                 </button>
               </div>
             </div>
@@ -393,7 +452,7 @@ export const MultiverseCompanion: React.FC = () => {
           <div
             onClick={handleAvatarClick}
             className={`relative cursor-pointer group mb-2 select-none ${getRoamClass()}`}
-            title={`Click ${character.name} to interact & earn +25 Points!`}
+            title={`Click ${character.name} to interact, hear voice & earn +25 Points!`}
           >
             <div className={`relative ${mode === 'docked' ? 'animate-float-slow' : ''} group-hover:scale-110 transition-transform`}>
               <RealCharacterAvatar
@@ -401,6 +460,7 @@ export const MultiverseCompanion: React.FC = () => {
                 className="w-24 h-32 sm:w-28 sm:h-36"
                 isPulsing={isPulsing}
                 action={action}
+                isSpeaking={isSpeaking}
               />
 
               {/* Floating +25 Badge */}

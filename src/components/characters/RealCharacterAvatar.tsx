@@ -8,6 +8,7 @@ interface RealCharacterAvatarProps {
   className?: string;
   isPulsing?: boolean;
   action?: CharacterAction;
+  isSpeaking?: boolean;
 }
 
 export const RealCharacterAvatar: React.FC<RealCharacterAvatarProps> = ({
@@ -15,6 +16,7 @@ export const RealCharacterAvatar: React.FC<RealCharacterAvatarProps> = ({
   className = 'w-28 h-36 sm:w-36 sm:h-44',
   isPulsing = false,
   action = 'idle',
+  isSpeaking = false,
 }) => {
   const char = charactersData[id] || charactersData['doraemon'];
 
@@ -52,11 +54,24 @@ export const RealCharacterAvatar: React.FC<RealCharacterAvatarProps> = ({
           </div>
         )}
 
+        {/* Speaking Voice Aura & Animated Audio Visualizer Bars */}
+        {isSpeaking && (
+          <div className="absolute -top-7 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 px-2 py-0.5 rounded-full bg-dark-950/90 border shadow-lg backdrop-blur-sm pointer-events-none"
+               style={{ borderColor: char.themeColor, boxShadow: `0 0 15px ${char.themeColor}80` }}>
+            <span className="w-1 h-3 rounded-full animate-bounce" style={{ backgroundColor: char.themeColor, animationDelay: '0ms' }} />
+            <span className="w-1 h-4 rounded-full animate-bounce" style={{ backgroundColor: '#ffffff', animationDelay: '120ms' }} />
+            <span className="w-1 h-2.5 rounded-full animate-bounce" style={{ backgroundColor: char.themeColor, animationDelay: '240ms' }} />
+            <span className="w-1 h-3.5 rounded-full animate-bounce" style={{ backgroundColor: '#ffffff', animationDelay: '360ms' }} />
+          </div>
+        )}
+
         {/* Real Transparent Character Cutout PNG (NO circular/square frames!) */}
         <img
           src={char.image}
           alt={char.name}
-          className="max-w-full max-h-full object-contain filter drop-shadow-[0_10px_25px_rgba(0,0,0,0.65)] hover:scale-105 transition-transform duration-300"
+          className={`max-w-full max-h-full object-contain filter drop-shadow-[0_10px_25px_rgba(0,0,0,0.65)] hover:scale-105 transition-transform duration-300 ${
+            isSpeaking ? 'scale-105 brightness-110 drop-shadow-[0_0_20px_' + char.themeColor + ']' : ''
+          }`}
           loading="eager"
           draggable={false}
         />

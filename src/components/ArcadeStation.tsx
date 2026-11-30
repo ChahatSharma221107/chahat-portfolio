@@ -12,12 +12,14 @@ import {
   Gift,
   MessageSquare,
   Navigation,
+  Volume2,
 } from 'lucide-react';
 import { useGame } from '../context/GameContext';
 import { projects } from '../data/projects';
 import { charactersData } from '../data/characters';
 import { RealCharacterAvatar, CharacterAction } from './characters/RealCharacterAvatar';
 import { sound } from '../utils/sound';
+import { characterSpeech } from '../utils/characterSpeech';
 import confetti from 'canvas-confetti';
 
 interface ArcadeStationProps {
@@ -45,7 +47,7 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
   const [cheatInput, setCheatInput] = useState('');
   const [cheatFeedback, setCheatFeedback] = useState<string | null>(null);
   const [corePulsing, setCorePulsing] = useState(false);
-  const [heroChatQuote, setHeroChatQuote] = useState<{ name: string; quote: string; tag?: string } | null>(null);
+  const [heroChatQuote, setHeroChatQuote] = useState<{ name: string; quote: string; charKey?: HeroKey; tag?: string } | null>(null);
   const [cardActions, setCardActions] = useState<Record<string, CharacterAction>>({
     shinchan: 'dancing',
     doraemon: 'flying',
@@ -147,7 +149,8 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
     const hero = charactersData[id] || charactersData['doraemon'];
     const quotes = [...hero.dialogues.welcome, ...hero.dialogues.idle, ...hero.dialogues.easterEggs];
     const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
-    setHeroChatQuote({ name: hero.name, quote: randomQuote });
+    setHeroChatQuote({ name: hero.name, quote: randomQuote, charKey: id });
+    characterSpeech.speak(id, randomQuote, { forceSpeech: sound.enabled });
 
     addPoints(25, e.clientX, e.clientY, `[${hero.name.toUpperCase()} LOUNGE +25]`);
 
@@ -173,10 +176,13 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
     );
 
     const hero = charactersData[id] || charactersData['doraemon'];
+    const summonQuote = `Deployed to screen! Watch me roam across the viewport!`;
     setHeroChatQuote({
       name: hero.name,
-      quote: `Deployed to screen! Watch me roam across the viewport!`,
+      quote: summonQuote,
+      charKey: id,
     });
+    characterSpeech.speak(id, summonQuote, { forceSpeech: sound.enabled });
 
     addPoints(15, e.clientX, e.clientY, `[${hero.name.toUpperCase()} ROAM SUMMON +15]`);
 
@@ -396,16 +402,33 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
 
           {/* Hero Live Speech Display */}
           {heroChatQuote && (
-            <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-violet-950/40 to-cyan-950/40 border border-violet-500/40 flex items-start gap-3 animate-pulse">
-              <MessageSquare className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
-              <div>
-                <span className="font-mono text-xs font-bold text-cyan-300 uppercase">
-                  {heroChatQuote.name} says:
-                </span>
-                <p className="text-sm font-sans font-medium text-slate-100 dark:text-slate-100 light:text-slate-900 mt-0.5">
-                  &ldquo;{heroChatQuote.quote}&rdquo;
-                </p>
+            <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-violet-950/40 to-cyan-950/40 border border-violet-500/40 flex items-center justify-between gap-3 animate-pulse">
+              <div className="flex items-start gap-3">
+                <MessageSquare className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-mono text-xs font-bold text-cyan-300 uppercase">
+                    {heroChatQuote.name} says:
+                  </span>
+                  <p className="text-sm font-sans font-medium text-slate-100 dark:text-slate-100 light:text-slate-900 mt-0.5">
+                    &ldquo;{heroChatQuote.quote}&rdquo;
+                  </p>
+                </div>
               </div>
+
+              {heroChatQuote.charKey && (
+                <button
+                  onClick={() => {
+                    if (heroChatQuote.charKey) {
+                      characterSpeech.speak(heroChatQuote.charKey, heroChatQuote.quote, { forceSpeech: true });
+                    }
+                  }}
+                  className="shrink-0 px-3 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 border border-cyan-500/40 font-mono text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-glow-cyan"
+                  title="Hear authentic voice"
+                >
+                  <Volume2 className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>PLAY VOICE</span>
+                </button>
+              )}
             </div>
           )}
 
