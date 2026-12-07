@@ -68,6 +68,7 @@ class CharacterSpeechManager {
   private listeners: Set<(speaking: boolean) => void> = new Set();
   private voicesLoaded: boolean = false;
   private cachedVoices: SpeechSynthesisVoice[] = [];
+  private speakSeq: number = 0;
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -109,6 +110,7 @@ class CharacterSpeechManager {
   }
 
   public stopSpeaking() {
+    this.speakSeq += 1;
     if (this.currentAudio) {
       try {
         this.currentAudio.pause();
@@ -153,6 +155,7 @@ class CharacterSpeechManager {
     }
 
     this.stopSpeaking();
+    const currentSeq = this.speakSeq;
 
     // Check if we have pre-rendered authentic character audio file
     let audioUrl: string | null = null;
@@ -164,6 +167,10 @@ class CharacterSpeechManager {
       // Manifest not yet available
     }
 
+    if (currentSeq !== this.speakSeq) {
+      return;
+    }
+
     if (audioUrl) {
       try {
         const audio = new Audio(audioUrl);
@@ -171,17 +178,23 @@ class CharacterSpeechManager {
         audio.volume = 1.0;
 
         audio.onplay = () => {
+          if (currentSeq !== this.speakSeq) {
+            audio.pause();
+            return;
+          }
           this.setSpeaking(true);
           options?.onStart?.();
         };
 
         audio.onended = () => {
+          if (currentSeq !== this.speakSeq) return;
           this.setSpeaking(false);
           this.currentAudio = null;
           options?.onEnd?.();
         };
 
         audio.onerror = () => {
+          if (currentSeq !== this.speakSeq) return;
           // Fall back to Web Speech synthesis on audio error
           this.currentAudio = null;
           this.speakWithSpeechSynthesis(charId, text, options);
@@ -192,6 +205,7 @@ class CharacterSpeechManager {
       } catch {
         // Autoplay policy or fetch error, fallback to Web Speech
         this.currentAudio = null;
+        if (currentSeq !== this.speakSeq) return;
       }
     }
 

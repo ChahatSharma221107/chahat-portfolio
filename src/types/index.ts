@@ -1,34 +1,45 @@
-export type ProjectCategory = 
+export type ProjectCategory =
   | 'ALL'
-  | 'AI / ML'
+  | 'MACHINE LEARNING'
   | 'COMPUTER VISION'
-  | 'REINFORCEMENT LEARNING'
+  | 'AI AGENT'
   | 'WEB DEVELOPMENT'
-  | 'IOT / ROBOTICS';
+  | 'HACKATHON & COLLAB';
+
+export type ProjectOriginType =
+  | 'Personal Project'
+  | 'Event Project'
+  | 'Hackathon Project'
+  | 'Club Project'
+  | 'Collaborative Project'
+  | 'Challenge Project';
 
 export interface Project {
   id: string;
   title: string;
-  category: 'AI / ML' | 'COMPUTER VISION' | 'REINFORCEMENT LEARNING' | 'WEB DEVELOPMENT' | 'IOT / ROBOTICS';
+  category: 'MACHINE LEARNING' | 'COMPUTER VISION' | 'AI AGENT' | 'WEB DEVELOPMENT';
+  projectType: ProjectOriginType;
+  collaborationOrEvent: string;
   tagline: string;
   description: string;
   problem: string;
   approach: string;
   technologies: string[];
+  contributionLabel: string;
   myContribution: string;
-  status: 'In Progress' | 'Completed' | 'Research & Prototyping' | 'Active Exploration';
+  status?: 'In Progress' | 'Completed' | 'Active Exploration' | 'Challenge Project';
   imagePlaceholderType:
-    | 'rover'
-    | 'gridworld'
-    | 'mandimitra'
-    | 'health'
-    | 'vendor'
-    | 'pattern'
-    | 'student'
-    | 'samrat'
-    | 'cipher'
     | 'placement'
+    | 'cipher'
+    | 'docstring'
+    | 'health'
+    | 'aurabride'
+    | 'rover'
+    | 'portfolio'
+    | 'krishidisha'
     | 'nasiko';
+  previewImage?: string;
+  previewImageAlt?: string;
   githubUrl: string;
   liveDemoUrl?: string;
   highlights: string[];
@@ -58,7 +69,7 @@ export interface ExperienceItem {
   description: string;
   highlights: string[];
   technologies?: string[];
-  category: 'TECHNICAL_LEADERSHIP' | 'DEVELOPER_COMMUNITY' | 'CULTURAL_CREATIVE';
+  category: 'TECHNICAL_LEADERSHIP' | 'DEVELOPER_COMMUNITY' | 'CULTURAL_CREATIVE' | 'FINANCE_OPERATIONS';
   badgeColor: string;
 }
 

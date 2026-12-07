@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Briefcase, Users, Sparkles, CheckCircle2, ChevronRight, Layers } from 'lucide-react';
+import { Briefcase, Users, Sparkles, CheckCircle2, ChevronRight, Layers, Landmark } from 'lucide-react';
 import { experiences } from '../data/experience';
 import { sound } from '../utils/sound';
 
@@ -12,6 +12,7 @@ export const Experience: React.FC = () => {
     TECHNICAL_LEADERSHIP: <Briefcase className="w-5 h-5 text-cyan-400" />,
     DEVELOPER_COMMUNITY: <Users className="w-5 h-5 text-violet-400" />,
     CULTURAL_CREATIVE: <Sparkles className="w-5 h-5 text-amber-400" />,
+    FINANCE_OPERATIONS: <Landmark className="w-5 h-5 text-emerald-400" />,
   };
 
   return (
@@ -32,7 +33,7 @@ export const Experience: React.FC = () => {
           </div>
 
           <p className="text-xs font-mono text-slate-400 dark:text-slate-400 light:text-slate-500 max-w-sm">
-            Three distinct campus organizations spanning technical direction, developer ecosystems, and cultural production.
+            Four campus organizations spanning technical direction, developer ecosystems, cultural leadership, and finance.
           </p>
         </div>
 

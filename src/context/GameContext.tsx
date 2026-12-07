@@ -78,7 +78,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
       }
     }
-    return ['reinforcement-learning-gridworld'];
+    return ['college-placement-predictor', 'first-portfolio-website'];
   });
 
   const [hasClaimedDaily, setHasClaimedDaily] = useState<boolean>(false);
@@ -89,18 +89,34 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [comboMultiplier, setComboMultiplier] = useState(1);
   const [lastClickTime, setLastClickTime] = useState<number>(0);
 
-  // Synchronize theme with DOM
-  useEffect(() => {
+  const applyThemeToDom = useCallback((nextTheme: 'dark' | 'light') => {
+    if (typeof document === 'undefined') return;
     const root = document.documentElement;
-    if (theme === 'dark') {
+    if (nextTheme === 'dark') {
       root.classList.add('dark');
       root.classList.remove('light');
+      root.style.colorScheme = 'dark';
     } else {
       root.classList.add('light');
       root.classList.remove('dark');
+      root.style.colorScheme = 'light';
     }
-    localStorage.setItem('chahat_sys_theme', theme);
-  }, [theme]);
+    root.dataset.theme = nextTheme;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', nextTheme === 'dark' ? '#030712' : '#f8fafc');
+    }
+    try {
+      localStorage.setItem('chahat_sys_theme', nextTheme);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  // Synchronize theme with DOM
+  useEffect(() => {
+    applyThemeToDom(theme);
+  }, [theme, applyThemeToDom]);
 
   // Persist points and clicks
   useEffect(() => {
@@ -112,10 +128,14 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.setItem('chahat_sys_unlocked', JSON.stringify(unlockedItems));
   }, [unlockedItems]);
 
-  const toggleTheme = () => {
+  const toggleTheme = useCallback(() => {
     sound.playClick();
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      applyThemeToDom(next);
+      return next;
+    });
+  }, [applyThemeToDom]);
 
   // Level & Rank calculations
   const calculateLevel = (pts: number) => {

@@ -36,29 +36,39 @@ export const journeyMilestones: JourneyMilestone[] = [
     phase: 'LEADERSHIP',
     title: 'ConnexIon IoT Club — Executive Committee Induction',
     description:
-      'Appointed to the Executive Committee leading the AI/ML & Web Development wing. Began guiding club activities, technical bootcamps, and bridging physical hardware with intelligent models.',
-    period: 'Present',
+      'Joined in 2025 and appointed to the Executive Committee leading the AI/ML & Web Development wing. Began guiding club activities, technical bootcamps, and bridging physical hardware with intelligent models.',
+    period: '2025 – Present',
     tags: ['Executive Committee', 'IoT & Embedded', 'AI/ML Wing', 'Technical Mentorship'],
     icon: 'Cpu',
+  },
+  {
+    id: 'valiara-finance-club',
+    phase: 'FINANCE & ANALYTICS',
+    title: 'Valiara Finance Club — Financial Statement Analysis & Derivatives',
+    description:
+      'Member of the Financial Statement Analysis and Derivatives domains in Valiara, the Finance Club of IIIT Sri City, from November 2025 to September 2026 (10 months), while collaborating on financial allocation models and budgeting tasks.',
+    period: 'Nov 2025 – Sep 2026',
+    tags: ['Valiara Finance Club', 'Financial Statement Analysis', 'Derivatives', '10 Months'],
+    icon: 'Users',
   },
   {
     id: 'gdg-aiml-involvement',
     phase: 'EXPANSION',
     title: 'GDG on Campus — AI/ML Domain Membership',
     description:
-      'Joined the AI/ML domain in Google Developer Groups on Campus. Engaged in collaborative machine learning study tracks, developer hack nights, and applied AI initiatives.',
-    period: 'Present',
+      'Joined the AI/ML domain in Google Developer Groups on Campus in 2026. Engaged in collaborative machine learning study tracks, developer hack nights, and applied AI initiatives.',
+    period: '2026 – Present',
     tags: ['GDG on Campus', 'Machine Learning', 'Open Source', 'Dev Community'],
     icon: 'Globe',
   },
   {
     id: 'computer-vision-rover',
     phase: 'ENGINEERING',
-    title: 'Agricultural Rover & Computer Vision Investigation',
+    title: 'Agricultural Rover & Plant Disease AI',
     description:
-      'Initiated hands-on computer vision R&D. Fine-tuned YOLOv8n models for foliar disease detection, curated specialized leaf datasets, and explored camera sensor integration with Raspberry Pi 5.',
-    period: 'Active R&D',
-    tags: ['Computer Vision', 'YOLOv8', 'OpenCV', 'Raspberry Pi 5', 'AgriTech'],
+      'Trained a computer vision and machine learning model for plant disease detection for ConnexIon, the IoT Club of IIIT Sri City, prepared for edge deployment compatibility on Raspberry Pi 5.',
+    period: 'Club Project',
+    tags: ['Computer Vision', 'Machine Learning', 'Plant Disease Detection', 'Raspberry Pi 5', 'ConnexIon'],
     icon: 'Eye',
   },
   {
@@ -82,13 +92,13 @@ export const journeyMilestones: JourneyMilestone[] = [
     icon: 'Rocket',
   },
   {
-    id: 'nirvana-creative-samrat',
+    id: 'nirvana-creative-utkrista',
     phase: 'CULTURE & IMPACT',
-    title: 'Nirvana Fest: Samrat of Bharatvarsha & Event Leadership',
+    title: "Nirvana Executive Committee: Cipherverse (Utkrista 2026) & Event Leadership",
     description:
-      'Combined creative storytelling with technical craftsmanship by designing the interactive strategy game "Samrat of Bharatvarsha" for Nirvana, while organizing campus cultural experiences.',
-    period: 'Cultural Fest',
-    tags: ['Creative Technology', 'Game Architecture', 'Cultural Leadership', 'Event Production'],
+      "Joined Nirvana in 2026 and serving as an Executive Committee Member. Combined creative storytelling with technical execution by building \"Cipherverse\" in collaboration with Abhishek Kapde for Nirvana's event at Utkrista 2026, alongside organizing campus cultural experiences.",
+    period: '2026 – Present',
+    tags: ['Executive Committee', 'Creative Technology', 'Event Platform', 'Collaboration'],
     icon: 'Sparkles',
   },
 ];
@@ -117,7 +127,7 @@ export const beyondCodePillars = [
     title: 'Creative Technology & Interactive Narratives',
     subtitle: 'Where Art Meets Algorithmic Code',
     description:
-      'Through Nirvana cultural initiatives, I merged coding with game design and historical immersion — crafting interactive experiences like "Samrat of Bharatvarsha" that captivated dozens of campus participants in competitive live play.',
+      "Through Nirvana's cultural initiatives, I merged software engineering with interactive storytelling — co-building \"Cipherverse\" with Abhishek Kapde for Utkrista 2026 to deliver a live collaborative event experience.",
     icon: 'Sparkles',
     color: 'amber',
   },

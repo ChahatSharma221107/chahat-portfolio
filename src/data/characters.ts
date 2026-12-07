@@ -47,9 +47,9 @@ export const charactersData: Record<string, CharacterProfile> = {
         "Did you know? My 4D pocket holds over 4,500 futuristic inventions!",
       ],
       projects: [
-        "That YOLOv8 Agricultural Rover is just like my Crop-Doctor Gadget! Precision edge computing is amazing!",
-        "In the 22nd century, Reinforcement Learning powers all autonomous helper robots like me!",
-        "Decentralized QR health passports? What a thoughtful invention for emergencies!",
+        "That Plant Disease AI Agricultural Rover is just like my Crop-Doctor Gadget! Edge AI on Raspberry Pi 5 is amazing!",
+        "Docstring and README Generation Agents? Even my 22nd-century pocket could use automated docs!",
+        "QR health cards in Smart Health Travel Assistant? What a thoughtful invention for emergencies!",
       ],
       arcade: [
         "Spamming that Quantum Core? Let me use the Multiplication Camera on your points!",
@@ -92,8 +92,8 @@ export const charactersData: Record<string, CharacterProfile> = {
       ],
       projects: [
         "Ooh! That Agricultural Rover looks like a mini Action Tank! Can it detect broccoli? I dislike broccoli!",
-        "9x6 Grid World? My house has fewer obstacles than that! Watch out for the hazard traps!",
-        "MandiMitra? My mom Misae would love this to find cheap onions in Kasukabe!",
+        "College Placement Predictor? Does it predict how many Chocobi boxes I'll earn?!",
+        "KrishiDisha is helping farmers in Smart India Hackathon! Even my mom Misae would be impressed!",
       ],
       arcade: [
         "Overclock time! Spam that button faster than Hiroshi runs for the morning train!",
@@ -135,9 +135,9 @@ export const charactersData: Record<string, CharacterProfile> = {
         "Nanotech telemetry synchronized. Let's inspect the next technical blueprint.",
       ],
       projects: [
-        "YOLOv8 nano-architecture on a Raspberry Pi 5? Efficient edge compute. I respect lightweight hardware.",
-        "9x6 MDP Grid World with Double DQN? Good way to prevent overestimation bias in decision systems.",
-        "VendorPulse OCR with 3-way reconciliation—Stark Industries accounts payable could use that.",
+        "Plant disease vision model prepared for a Raspberry Pi 5? Efficient edge compute. I respect lightweight hardware.",
+        "Multi-agent Docstring and README generation with a Planner-Validator loop? Smart developer automation.",
+        "Nasiko Challenge with Kong Gateway, LangChain routing, and Docker orchestration—clean systems architecture.",
       ],
       arcade: [
         "Overclocking that reactor? Stand back. Let me pump some clean Stark Arc Reactor energy into your score!",
@@ -223,9 +223,9 @@ export const charactersData: Record<string, CharacterProfile> = {
         "Every line of code is an obstacle removed between intent and justice.",
       ],
       projects: [
-        "Agricultural Rover with autonomous computer vision—could be adapted for thermal tactical surveillance.",
-        "Reinforcement Learning Markov Decision Process? Optimal policy convergence is how I prepare for every contingency.",
-        "CipherVerse zero-knowledge proofs? Wayne Enterprises encryption standards approve.",
+        "Agricultural Rover with computer vision for plant disease detection—built for ConnexIon IoT Club.",
+        "Docstring and README Generation Agents with self-validation—disciplined developer automation.",
+        "Cipherverse? A 15-round Cold War cryptanalysis campaign for Utkrista 2026. Wayne Enterprises approves.",
       ],
       arcade: [
         "Overclocking the core? Never rush tactical power distribution unless necessary. +35 Bat-Credits granted.",
@@ -267,8 +267,8 @@ export const charactersData: Record<string, CharacterProfile> = {
       ],
       projects: [
         "That Agricultural Rover serves everyday farmers. That's what real strength is for: protecting and helping people.",
-        "9x6 Reinforcement Learning Grid World? Reminds me of training courses at Camp Lehigh—adapt and find the path forward.",
-        "MandiMitra fair pricing? Standing up for the little guy. That's what I fought for.",
+        "Smart Health Travel Assistant with QR health cards and first-aid guides? Ready to help in any emergency.",
+        "KrishiDisha for Smart India Hackathon? Standing up for farmers with honest teamwork. That's what matters.",
       ],
       arcade: [
         "Keep pushing! One click at a time! Here's an Avengers morale boost: +35 PTS!",
@@ -310,8 +310,8 @@ export const charactersData: Record<string, CharacterProfile> = {
       ],
       projects: [
         "An Agricultural Rover protecting crops—nurturing the earth with technology is a heroic endeavor.",
-        "CipherVerse cryptographic verification—truth and integrity preserved without deception.",
-        "Reinforcement Learning agents learning from their mistakes—true growth comes from trial and endurance.",
+        "Cipherverse Cold War cryptanalysis—truth and puzzle mastery brought to life for Utkrista 2026.",
+        "Smart Health Travel Assistant—empowering travelers with instant first-aid and emergency support.",
       ],
       arcade: [
         "Bracelets of Submission clash! Channeling Amazonian divine spark: +35 Credits for you!",

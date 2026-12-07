@@ -23,7 +23,7 @@ export const researchNodes: ResearchNode[] = [
       'Confusion matrix & precision-recall tuning',
       'Color space transformations & thresholding',
     ],
-    relatedProjectIds: ['agri-rover-yolo'],
+    relatedProjectIds: ['agri-rover-plant-disease'],
     iconName: 'Eye',
   },
   {
@@ -40,7 +40,7 @@ export const researchNodes: ResearchNode[] = [
       'Target network stabilization in Deep Q-Networks',
       'Policy gradient fundamentals & actor-critic methods',
     ],
-    relatedProjectIds: ['reinforcement-learning-gridworld'],
+    relatedProjectIds: [],
     iconName: 'BrainCircuit',
   },
   {
@@ -57,7 +57,7 @@ export const researchNodes: ResearchNode[] = [
       'Loss surface dynamics & gradient descent',
       'Agricultural & socioeconomic data analytics',
     ],
-    relatedProjectIds: ['mandimitra-price-advisor'],
+    relatedProjectIds: ['college-placement-predictor', 'krishidisha-sih', 'docstring-readme-agents', 'nasiko-challenge'],
     iconName: 'Sparkles',
   },
   {
@@ -74,7 +74,7 @@ export const researchNodes: ResearchNode[] = [
       'Edge compute thermal & power constraints',
       'Sensory fusion between camera & odometry',
     ],
-    relatedProjectIds: ['agri-rover-yolo'],
+    relatedProjectIds: ['agri-rover-plant-disease'],
     iconName: 'Bot',
   },
   {
@@ -91,7 +91,7 @@ export const researchNodes: ResearchNode[] = [
       'Assembly instruction sets and microarchitecture pipelines',
       'Resource budgeting for low-latency systems',
     ],
-    relatedProjectIds: ['pattern-magic-java', 'student-data-management-java'],
+    relatedProjectIds: ['nasiko-challenge'],
     iconName: 'Cpu',
   },
   {
@@ -108,7 +108,7 @@ export const researchNodes: ResearchNode[] = [
       'Interactive visual interfaces for data-rich domains',
       'Defensive programming & comprehensive exception handling',
     ],
-    relatedProjectIds: ['smart-health-travel-assistant', 'vendorpulse-procurement', 'cipherverse-cryptography'],
+    relatedProjectIds: ['cipherverse-utkrista', 'smart-health-travel-assistant', 'aura-bride-luxe', 'krishidisha-sih', 'first-portfolio-website'],
     iconName: 'Terminal',
   },
 ];

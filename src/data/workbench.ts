@@ -50,10 +50,10 @@ export const workbenchItems: WorkbenchItem[] = [
   },
   {
     id: 'wb-aiml',
-    title: 'Applied AI & Socioeconomic Analytics',
+    title: 'Applied AI & Agricultural Market Analytics',
     category: 'Machine Learning',
-    description: 'Developing data modeling strategies for real-world domain datasets including MandiMitra agricultural price indices.',
-    currentActivity: 'Engineering temporal rolling features to capture market seasonality differentials',
+    description: 'Collaborating on data modeling and backend workflows for agricultural market linkage and net-realization analysis in KrishiDisha.',
+    currentActivity: 'Iterating on Smart India Hackathon features, forecasting pipelines & backend refinements',
     status: 'Prototyping',
     progress: 70,
   },

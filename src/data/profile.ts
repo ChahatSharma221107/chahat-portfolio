@@ -9,7 +9,7 @@ export const profile = {
   location: 'Sri City, Andhra Pradesh, India',
   email: 'chahat.s25@iiits.in',
   github: 'https://github.com/ChahatSharma221107',
-  linkedin: 'https://linkedin.com/in/chahatsharma',
+  linkedin: 'https://www.linkedin.com/in/chahat-sharma-96aa493a7',
   tagline: 'AN INTERFACE TO MY WORLD.',
   alternativeHeadline: 'BUILDING INTELLIGENCE. ENGINEERING POSSIBILITIES.',
   heroLabel: 'COMPUTER SCIENCE UNDERGRADUATE | IIIT SRI CITY',

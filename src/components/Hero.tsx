@@ -164,7 +164,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                         })
                       );
                     }}
-                    className="px-2.5 py-1 rounded-lg text-[10px] font-mono font-semibold bg-dark-900/80 dark:bg-dark-900/80 light:bg-white border border-slate-800 dark:border-slate-800 light:border-slate-300 hover:border-cyan-400 text-slate-300 hover:text-white transition-all shadow-sm hover:scale-105 cursor-pointer flex items-center gap-1"
+                    className="px-2.5 py-1 rounded-lg text-[10px] font-mono font-semibold bg-dark-900/80 dark:bg-dark-900/80 light:bg-white border border-slate-800 dark:border-slate-800 light:border-slate-300 hover:border-cyan-400 text-slate-300 dark:text-slate-300 light:text-slate-700 hover:text-white dark:hover:text-white light:hover:text-slate-900 transition-all shadow-sm hover:scale-105 cursor-pointer flex items-center gap-1"
                   >
                     <span>{item.label}</span>
                   </button>

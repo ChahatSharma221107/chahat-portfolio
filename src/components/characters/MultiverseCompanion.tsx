@@ -52,7 +52,6 @@ export const MultiverseCompanion: React.FC = () => {
       sound.enabled = true;
       setSoundEnabled(true);
     }
-    sound.playCharacterVoice(charId);
     characterSpeech.speak(charId, line, { forceSpeech: force });
   }, []);
 
@@ -509,7 +508,7 @@ export const MultiverseCompanion: React.FC = () => {
                 className={`flex items-center gap-1 px-2 py-1.5 rounded-xl text-[10px] font-bold transition-all cursor-pointer ${
                   mode === 'roam'
                     ? 'bg-cyan-500 text-dark-950 shadow-glow-cyan'
-                    : 'bg-dark-950 border border-slate-700 text-slate-300 hover:text-white'
+                    : 'bg-dark-950 dark:bg-dark-950 light:bg-slate-100 border border-slate-700 dark:border-slate-700 light:border-slate-300 text-slate-300 dark:text-slate-300 light:text-slate-700 hover:text-white dark:hover:text-white light:hover:text-slate-900'
                 }`}
                 title={mode === 'roam' ? 'Dock Companion to Corner' : 'Launch Screen Patrol'}
               >
@@ -535,7 +534,7 @@ export const MultiverseCompanion: React.FC = () => {
               {/* Sound Toggle */}
               <button
                 onClick={toggleSound}
-                className="p-1.5 rounded-xl bg-dark-950 border border-slate-800 hover:border-cyan-400 text-slate-400 hover:text-cyan-400 transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl bg-dark-950 dark:bg-dark-950 light:bg-slate-100 border border-slate-800 dark:border-slate-800 light:border-slate-300 hover:border-cyan-400 text-slate-400 dark:text-slate-400 light:text-slate-600 hover:text-cyan-400 transition-colors cursor-pointer"
                 title={soundEnabled ? 'Disable Audio' : 'Enable Audio'}
               >
                 {soundEnabled ? <Volume2 className="w-3.5 h-3.5 text-cyan-400" /> : <VolumeX className="w-3.5 h-3.5" />}

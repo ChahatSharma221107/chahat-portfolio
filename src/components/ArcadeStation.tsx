@@ -135,7 +135,6 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
 
   const handleHeroLoungeInteract = (id: HeroKey, e: React.MouseEvent) => {
     sound.playSuccess();
-    sound.playCharacterVoice(id);
 
     // Trigger trick action on this card
     setCardActions((prev) => ({ ...prev, [id]: 'trick' }));
@@ -164,7 +163,6 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
   const handleSummonToRoam = (id: HeroKey, e: React.MouseEvent) => {
     e.stopPropagation();
     sound.playSuccess();
-    sound.playCharacterVoice(id);
 
     window.dispatchEvent(
       new CustomEvent('summon-multiverse-hero', {
@@ -284,8 +282,8 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
               disabled={hasClaimedDaily}
               className={`mt-2 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-mono transition-all ${
                 hasClaimedDaily
-                  ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700'
-                  : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 font-semibold cursor-pointer shadow-sm'
+                  ? 'bg-slate-800 light:bg-slate-200 text-slate-500 cursor-not-allowed border border-slate-700 light:border-slate-300'
+                  : 'bg-emerald-500/20 text-emerald-300 light:text-emerald-700 border border-emerald-500/40 hover:bg-emerald-500/30 font-semibold cursor-pointer shadow-sm'
               }`}
             >
               <Gift className="w-3.5 h-3.5" />
@@ -370,7 +368,7 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
               </form>
 
               {cheatFeedback && (
-                <div className="mt-3 p-3 rounded-lg bg-dark-950 border border-cyan-500/40 text-cyan-300 font-mono text-xs animate-pulse">
+                <div className="mt-3 p-3 rounded-lg bg-dark-950 light:bg-slate-100 border border-cyan-500/40 text-cyan-300 light:text-cyan-700 font-mono text-xs animate-pulse">
                   {cheatFeedback}
                 </div>
               )}
@@ -402,11 +400,11 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
 
           {/* Hero Live Speech Display */}
           {heroChatQuote && (
-            <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-violet-950/40 to-cyan-950/40 border border-violet-500/40 flex items-center justify-between gap-3 animate-pulse">
+            <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-violet-950/40 to-cyan-950/40 light:from-violet-50 light:to-cyan-50 border border-violet-500/40 flex items-center justify-between gap-3 animate-pulse">
               <div className="flex items-start gap-3">
-                <MessageSquare className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
+                <MessageSquare className="w-5 h-5 text-cyan-400 light:text-cyan-600 shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-mono text-xs font-bold text-cyan-300 uppercase">
+                  <span className="font-mono text-xs font-bold text-cyan-300 light:text-cyan-700 uppercase">
                     {heroChatQuote.name} says:
                   </span>
                   <p className="text-sm font-sans font-medium text-slate-100 dark:text-slate-100 light:text-slate-900 mt-0.5">
@@ -507,13 +505,13 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
             </div>
 
             <span className="text-xs font-mono text-cyan-400">
-              {unlockedItems.length} OF {projects.length} UNLOCKED
+              {projects.filter((p) => p.unlockCost === 0 || unlockedItems.includes(p.id)).length} OF {projects.length} UNLOCKED
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {projects.map((proj) => {
-              const isDecrypted = unlockedItems.includes(proj.id);
+              const isDecrypted = proj.unlockCost === 0 || unlockedItems.includes(proj.id);
               const canAfford = points >= proj.unlockCost;
 
               return (
@@ -559,8 +557,8 @@ export const ArcadeStation: React.FC<ArcadeStationProps> = ({ onOpenProject }) =
                         onClick={() => unlockItem(proj.id, proj.unlockCost, proj.title)}
                         className={`text-xs font-mono font-semibold px-2.5 py-1 rounded transition-all cursor-pointer ${
                           canAfford
-                            ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/30'
-                            : 'bg-slate-800 text-slate-400 border border-slate-700 hover:text-white'
+                            ? 'bg-cyan-500/20 text-cyan-300 light:text-cyan-700 border border-cyan-500/40 hover:bg-cyan-500/30'
+                            : 'bg-slate-800 light:bg-slate-200 text-slate-400 light:text-slate-600 border border-slate-700 light:border-slate-300 hover:text-white light:hover:text-slate-900'
                         }`}
                       >
                         {canAfford ? 'UNLOCK (AFFORDABLE)' : 'FARM TO UNLOCK'}

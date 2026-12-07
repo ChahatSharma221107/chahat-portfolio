@@ -17,6 +17,17 @@ interface NavbarProps {
   onOpenResume: () => void;
 }
 
+const NAV_ITEMS = [
+  { label: 'HOME', href: '#home' },
+  { label: 'ABOUT', href: '#about' },
+  { label: 'RESEARCH', href: '#research' },
+  { label: 'PROJECTS', href: '#projects' },
+  { label: 'EXPERIENCE', href: '#experience' },
+  { label: 'ACHIEVEMENTS', href: '#achievements' },
+  { label: 'ARCADE', href: '#arcade' },
+  { label: 'CONTACT', href: '#contact' },
+];
+
 export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   const { points, theme, toggleTheme } = useGame();
   const [scrolled, setScrolled] = useState(false);
@@ -24,22 +35,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
-  const navItems = [
-    { label: 'HOME', href: '#home' },
-    { label: 'ABOUT', href: '#about' },
-    { label: 'RESEARCH', href: '#research' },
-    { label: 'PROJECTS', href: '#projects' },
-    { label: 'EXPERIENCE', href: '#experience' },
-    { label: 'ACHIEVEMENTS', href: '#achievements' },
-    { label: 'ARCADE', href: '#arcade' },
-    { label: 'CONTACT', href: '#contact' },
-  ];
+  const navItems = NAV_ITEMS;
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
 
-      const sections = navItems.map((item) => item.href.substring(1));
+      const sections = NAV_ITEMS.map((item) => item.href.substring(1));
       const scrollPos = window.scrollY + 180;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -53,7 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [navItems]);
+  }, []);
 
   const toggleAudio = () => {
     const newState = sound.toggle();
@@ -140,7 +142,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
 
             {/* Dark / Light Mode Toggle */}
             <button
+              type="button"
               onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               className="p-2 rounded-lg border border-slate-800 dark:border-slate-800 light:border-slate-300 bg-dark-900 dark:bg-dark-900 light:bg-slate-100 text-slate-300 dark:text-slate-300 light:text-slate-700 hover:text-cyan-400 transition-all cursor-pointer"
               title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >

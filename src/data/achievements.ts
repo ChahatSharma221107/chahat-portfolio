@@ -6,9 +6,9 @@ export const achievements: AchievementItem[] = [
     title: 'Personal .xyz Domain Grant',
     headline: 'ONE QUIZ. ONE WIN. A DOMAIN OF POSSIBILITIES.',
     category: 'Competitive Milestone',
-    date: '2024 [Editable Date]',
-    competitionName: 'Technical Quiz Competition [Editable Competition Name]',
-    certificateNote: 'Verified Domain Award [Editable Certificate / Verification Reference]',
+    date: '2026',
+    competitionName: 'Technical Quiz Competition',
+    certificateNote: 'Verified Domain Award',
     description:
       'Awarded an exclusive .xyz top-level domain through outstanding performance in a high-stakes technology and computer science quiz competition. This milestone sparked the creation of CHAHAT.SYS — transforming a digital prize into an expansive web home for engineering exploration.',
     isSpecialHighlight: true,
@@ -19,8 +19,8 @@ export const achievements: AchievementItem[] = [
     title: 'Hackathon & Ideathon Participation',
     headline: 'RAPID PROTOTYPING UNDER PRESSURE',
     category: 'Innovation Sprints',
-    date: '2023 – 2024',
-    competitionName: 'Campus & Inter-College Hackathons (e.g. Smart Health Travel Assistant Sprint)',
+    date: '2025 – 2026',
+    competitionName: 'Campus & Inter-College Hackathons (e.g. Epoch, Smart Health Travel Assistant, Salon Hackathon)',
     certificateNote: 'Team Prototyping & Submission',
     description:
       'Actively collaborated in intense 24-36 hour hackathon environments. Conceptualized, designed, and pitched full-stack solutions under stringent time constraints, including decentralized healthcare companions and intelligent tooling.',
@@ -32,7 +32,7 @@ export const achievements: AchievementItem[] = [
     title: 'ConnexIon Executive Committee Appointment',
     headline: 'LEADERSHIP IN HARDWARE & EMBEDDED AI',
     category: 'Leadership & Community',
-    date: '2024',
+    date: '2025',
     competitionName: 'ConnexIon IoT Club Recruitment & Selection',
     certificateNote: 'Official Executive Committee Appointment',
     description:
@@ -45,7 +45,7 @@ export const achievements: AchievementItem[] = [
     title: 'GDG on Campus AI/ML Domain Induction',
     headline: 'DEEPENING PRACTICAL MACHINE LEARNING',
     category: 'Technical Community',
-    date: '2024',
+    date: '2026',
     competitionName: 'Google Developer Groups on Campus — IIIT Sri City',
     certificateNote: 'Inducted AI/ML Domain Member',
     description:

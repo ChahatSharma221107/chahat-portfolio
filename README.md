@@ -42,7 +42,7 @@ Designed with the aesthetic of a high-end digital design studio, technical resea
 1. **Cinematic Intro & 3D Hero:** Terminal boot sequence with particle network, skip option `[ESC]`, and a Three.js 3D Neural Cluster with 120 Fibonacci-distributed nodes.
 2. **About Me:** Verified academic identity: B.Tech CSE, IIIT Sri City, Class of 2029 (Roll No: S20250010044).
 3. **Research Constellation:** 6 satellite domains centered on **INTELLIGENT SYSTEMS**.
-4. **Projects Laboratory:** All 9 verified projects with interactive 9×6 RL Grid-World, real-time YOLOv8n optical leaf disease HUD, and MandiMitra price advisor.
+4. **Projects Laboratory:** 9 verified projects spanning Machine Learning, Computer Vision, AI Agents, Web Development, and Collaborative/Hackathon builds.
 5. **Campus Organizations:** Distinct records for **ConnexIon IoT Club** (EC Member), **GDG on Campus** (Domain Member), and **Nirvana Cultural Club**.
 6. **Achievements Wall:** Celebrating the verified **.xyz domain grant** (*"ONE QUIZ. ONE WIN. A DOMAIN OF POSSIBILITIES."*) with celebratory confetti.
 7. **Contact:** Direct university email (`chahat.s25@iiits.in`), roll number badge, and pre-formatted transmission form.
